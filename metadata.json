@@ -1,0 +1,6 @@
+{
+  "name": "Queer Frolic",
+  "description": "A sunlit corner of the internet for queer joy, slow hangouts, and creative mischief.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
