@@ -12,9 +12,12 @@ import { PASTEL_TINT_STYLES } from '../data/seedData';
 import type {
   AppState,
   ArticleIllustrationKey,
+  BlogTone,
+  EventTone,
   Hangout,
   HangoutFormat,
   HangoutVibe,
+  MetroLine,
   PastelTint,
   ZineArticle,
   ZineCategory,
@@ -25,7 +28,7 @@ import {
   serializeBackup,
 } from '../utils/frolicLogic';
 
-export type StudioSubTab = 'hangout' | 'article' | 'manage' | 'backup';
+export type StudioSubTab = 'event' | 'blog' | 'manage' | 'backup';
 
 interface StudioViewProps {
   state: AppState;
@@ -37,16 +40,17 @@ interface StudioViewProps {
   onDeleteJoyNote: (noteId: string) => void;
   onImportState: (nextState: AppState) => void;
   onResetAll: () => void;
-  onOpenHangouts: () => void;
+  onOpenEvents: () => void;
   onOpenArticle: (articleId: string) => void;
 }
 
 const HANGOUT_FORMATS: HangoutFormat[] = [
   'In-Person Park',
   'Cozy Café',
-  'Online Discord/Watchparty',
-  'Rooftop / Terrace',
   'Community Living Room',
+  'Garden Studio',
+  'Online + Community Room',
+  'Online Discord/Watchparty',
 ];
 
 const HANGOUT_VIBES: HangoutVibe[] = [
@@ -54,19 +58,23 @@ const HANGOUT_VIBES: HangoutVibe[] = [
   'Board Games & Crafts',
   'Books & Poetry',
   'Chai & Walks',
+  'Peer Support & Civic',
   'Low-Sensory / Quiet',
 ];
 
 const ZINE_CATEGORIES: ZineCategory[] = [
   'Queer Joy',
-  'Slow Living',
-  'Field Guides',
+  'Community Care',
+  'City Guides',
+  'Housing & Rights',
   'Creative Mischief',
 ];
 
 const ILLUSTRATIONS: { key: ArticleIllustrationKey; label: string }[] = [
-  { key: 'meadow-sun', label: 'Sunlit Meadow' },
-  { key: 'quiet-teacup', label: 'Quiet Teacup & Book' },
+  { key: 'meadow-sun', label: 'Rainbow Sunlit Meadow' },
+  { key: 'rainy-window', label: 'Rainy Window & Filter Kaapi' },
+  { key: 'candle-hearth', label: 'Calm Candle & Botanicals' },
+  { key: 'quiet-teacup', label: 'Quiet Book & Teacup' },
   { key: 'paper-kites', label: 'Paper Kites' },
   { key: 'notebook-botanical', label: 'Pastel Notebook' },
 ];
@@ -75,7 +83,7 @@ const TINTS: PastelTint[] = ['sage', 'marigold', 'coral', 'sky', 'lavender'];
 
 export function StudioView({
   state,
-  initialSubTab = 'hangout',
+  initialSubTab = 'event',
   onSaveHangout,
   onDeleteHangout,
   onSaveArticle,
@@ -83,19 +91,23 @@ export function StudioView({
   onDeleteJoyNote,
   onImportState,
   onResetAll,
-  onOpenHangouts,
+  onOpenEvents,
   onOpenArticle,
 }: StudioViewProps) {
   const [subTab, setSubTab] = useState<StudioSubTab>(initialSubTab);
 
-  // Hangout Form State
+  // Event Form State
   const [editingHangoutId, setEditingHangoutId] = useState<string | null>(null);
   const [hTitle, setHTitle] = useState('');
+  const [hTone, setHTone] = useState<EventTone>('frolic');
   const [hDateSticker, setHDateSticker] = useState('');
   const [hDateTime, setHDateTime] = useState('');
   const [hLocation, setHLocation] = useState('');
   const [hFormat, setHFormat] = useState<HangoutFormat>('In-Person Park');
   const [hHost, setHHost] = useState('');
+  const [hMetroLabel, setHMetroLabel] = useState('');
+  const [hMetroLine, setHMetroLine] = useState<MetroLine>('purple');
+  const [hRainPlan, setHRainPlan] = useState('');
   const [hVibes, setHVibes] = useState<HangoutVibe[]>(['Outdoors & Picnics']);
   const [hAccess, setHAccess] = useState('Step-free access, Quiet corner available, Sober-friendly');
   const [hDescription, setHDescription] = useState('');
@@ -103,16 +115,17 @@ export function StudioView({
   const [hError, setHError] = useState<string | null>(null);
   const [hSuccess, setHSuccess] = useState<string | null>(null);
 
-  // Article Form State
+  // Blog Form State
   const [editingArticleId, setEditingArticleId] = useState<string | null>(null);
   const [aTitle, setATitle] = useState('');
   const [aSubtitle, setASubtitle] = useState('');
   const [aAuthor, setAAuthor] = useState('');
+  const [aTone, setATone] = useState<BlogTone>('light-punny');
   const [aCategory, setACategory] = useState<ZineCategory>('Queer Joy');
-  const [aReadTime, setAReadTime] = useState('4 min read');
+  const [aReadTime, setAReadTime] = useState('4 min read · half a filter kaapi');
   const [aPullQuote, setAPullQuote] = useState('');
-  const [aIllustration, setAIllustration] = useState<ArticleIllustrationKey>('notebook-botanical');
-  const [aTint, setATint] = useState<PastelTint>('lavender');
+  const [aIllustration, setAIllustration] = useState<ArticleIllustrationKey>('rainy-window');
+  const [aTint, setATint] = useState<PastelTint>('marigold');
   const [aBody, setABody] = useState('');
   const [aPreview, setAPreview] = useState(false);
   const [aError, setAError] = useState<string | null>(null);
@@ -139,11 +152,15 @@ export function StudioView({
   const resetHangoutForm = () => {
     setEditingHangoutId(null);
     setHTitle('');
+    setHTone('frolic');
     setHDateSticker('');
     setHDateTime('');
     setHLocation('');
     setHFormat('In-Person Park');
     setHHost('');
+    setHMetroLabel('');
+    setHMetroLine('purple');
+    setHRainPlan('');
     setHVibes(['Outdoors & Picnics']);
     setHAccess('Step-free access, Quiet corner available, Sober-friendly');
     setHDescription('');
@@ -168,13 +185,18 @@ export function StudioView({
       .filter(Boolean);
 
     const hangoutObj: Hangout = {
-      id: existing?.id ?? `hangout-custom-${Date.now()}`,
+      id: existing?.id ?? `event-custom-${Date.now()}`,
       title: hTitle.trim(),
+      tone: hTone,
       dateSticker: (hDateSticker.trim() || hDateTime.trim().slice(0, 12)).toUpperCase(),
       dateTime: hDateTime.trim(),
       host: hHost.trim(),
       location: hLocation.trim(),
       format: hFormat,
+      nearestMetro: hMetroLabel.trim()
+        ? { line: hMetroLine, label: hMetroLabel.trim() }
+        : undefined,
+      rainPlan: hRainPlan.trim() || undefined,
       accessibilityNotes: accessList.length > 0 ? accessList : ['Sober-friendly & welcoming'],
       vibes: hVibes,
       description: hDescription.trim(),
@@ -186,26 +208,30 @@ export function StudioView({
     };
 
     onSaveHangout(hangoutObj, Boolean(existing));
-    setHSuccess(existing ? 'Hangout updated on the Picnic Board.' : 'Hangout posted to the Picnic Board!');
+    setHSuccess(existing ? 'Event updated on Upcoming Events.' : 'Event posted to Upcoming Events!');
     resetHangoutForm();
   };
 
   const startEditingHangout = (hangout: Hangout) => {
     setEditingHangoutId(hangout.id);
     setHTitle(hangout.title);
+    setHTone(hangout.tone);
     setHDateSticker(hangout.dateSticker);
     setHDateTime(hangout.dateTime);
     setHLocation(hangout.location);
     setHFormat(hangout.format);
     setHHost(hangout.host);
+    setHMetroLabel(hangout.nearestMetro?.label ?? '');
+    setHMetroLine(hangout.nearestMetro?.line ?? 'purple');
+    setHRainPlan(hangout.rainPlan ?? '');
     setHVibes(hangout.vibes.length > 0 ? hangout.vibes : ['Outdoors & Picnics']);
     setHAccess(hangout.accessibilityNotes.join(', '));
     setHDescription(hangout.description);
     setHTint(hangout.tint);
     setHError(null);
     setHSuccess(null);
-    setSubTab('hangout');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setSubTab('event');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const resetArticleForm = () => {
@@ -213,20 +239,32 @@ export function StudioView({
     setATitle('');
     setASubtitle('');
     setAAuthor('');
+    setATone('light-punny');
     setACategory('Queer Joy');
-    setAReadTime('4 min read');
+    setAReadTime('4 min read · half a filter kaapi');
     setAPullQuote('');
-    setAIllustration('notebook-botanical');
-    setATint('lavender');
+    setAIllustration('rainy-window');
+    setATint('marigold');
     setABody('');
     setAPreview(false);
     setAError(null);
   };
 
+  const handleToneChangeForBlog = (nextTone: BlogTone) => {
+    setATone(nextTone);
+    if (nextTone === 'real-talk' && aReadTime.includes('filter kaapi')) {
+      setAReadTime('5 min read');
+      setAIllustration('candle-hearth');
+      setATint('lavender');
+    } else if (nextTone === 'light-punny' && aReadTime === '5 min read') {
+      setAReadTime('4 min read · half a filter kaapi');
+    }
+  };
+
   const handleArticleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!aTitle.trim() || !aSubtitle.trim() || !aBody.trim()) {
-      setAError('Please add a title, subtitle, and essay body before publishing.');
+      setAError('Please add a title, subtitle, and post body before publishing.');
       return;
     }
 
@@ -235,12 +273,13 @@ export function StudioView({
       : undefined;
 
     const articleObj: ZineArticle = {
-      id: existing?.id ?? `article-custom-${Date.now()}`,
+      id: existing?.id ?? `blog-custom-${Date.now()}`,
       title: aTitle.trim(),
       subtitle: aSubtitle.trim(),
       author: aAuthor.trim() || 'Community Contributor',
+      tone: aTone,
       category: aCategory,
-      readTime: aReadTime.trim() || '4 min read',
+      readTime: aReadTime.trim() || (aTone === 'real-talk' ? '5 min read' : '4 min read'),
       publishedDate:
         existing?.publishedDate ??
         new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
@@ -248,8 +287,9 @@ export function StudioView({
       bodyMarkdown: aBody.trim(),
       tint: aTint,
       illustration: aIllustration,
-      baseWarmHearts: existing?.baseWarmHearts ?? 1,
-      baseNeededThis: existing?.baseNeededThis ?? 1,
+      baseLoved: existing?.baseLoved ?? 1,
+      baseLocalOrResonant: existing?.baseLocalOrResonant ?? 1,
+      baseNeededToday: existing?.baseNeededToday ?? 1,
       isCustom: existing ? existing.isCustom : true,
     };
 
@@ -263,6 +303,7 @@ export function StudioView({
     setATitle(article.title);
     setASubtitle(article.subtitle);
     setAAuthor(article.author);
+    setATone(article.tone);
     setACategory(article.category);
     setAReadTime(article.readTime);
     setAPullQuote(article.pullQuote);
@@ -271,8 +312,8 @@ export function StudioView({
     setABody(article.bodyMarkdown);
     setAError(null);
     setASuccessId(null);
-    setSubTab('article');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setSubTab('blog');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleExportJson = () => {
@@ -306,7 +347,7 @@ export function StudioView({
       onImportState(parsed.state);
       setBackupFeedback({
         type: 'success',
-        message: 'Backup imported! Your hangouts, essays, notes, RSVPs, and theme are restored.',
+        message: 'Backup imported! Your events, blog posts, notes, RSVPs, and theme are restored.',
       });
     };
     reader.onerror = () => {
@@ -319,15 +360,15 @@ export function StudioView({
   return (
     <div className="space-y-8">
       <section className="space-y-2 max-w-2xl">
-        <span className="inline-block font-mono-stamp text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FDF3D7] text-[#6E5010] -rotate-1">
+        <span className="inline-block font-mono-stamp text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full rainbow-pill-bg text-[#1E2620] border border-[#1E2620]/10 -rotate-1">
           ZERO-CODE CREATOR STUDIO · LOCAL-FIRST
         </span>
         <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#1E2620] headline-balance">
-          Host & Write Studio
+          Host &amp; Write Studio
         </h1>
         <p className="text-[15px] sm:text-base text-[#5A665D] leading-relaxed">
-          Post a hangout to the Picnic Board, publish a Markdown essay to the Zine, tidy up your
-          posts, or export everything as portable JSON.
+          Post a Frolic or Hold Space event with Metro details, draft a Light &amp; Punny or Real
+          Talk blog post, manage your content, or export a portable JSON backup.
         </p>
       </section>
 
@@ -339,8 +380,8 @@ export function StudioView({
       >
         {(
           [
-            { id: 'hangout', label: editingHangoutId ? 'Edit Hangout' : 'Post a Hangout' },
-            { id: 'article', label: editingArticleId ? 'Edit Article' : 'Publish Zine Article' },
+            { id: 'event', label: editingHangoutId ? 'Edit Event' : 'Post an Event' },
+            { id: 'blog', label: editingArticleId ? 'Edit Blog Post' : 'Write a Blog Post' },
             {
               id: 'manage',
               label: `Manage Content (${state.hangouts.length + state.articles.length + state.joyNotes.length})`,
@@ -368,13 +409,17 @@ export function StudioView({
         })}
       </div>
 
-      {/* TAB 1: POST / EDIT HANGOUT */}
-      {subTab === 'hangout' && (
-        <section className="zine-card rounded-[30px] p-6 sm:p-8">
-          <form onSubmit={handleHangoutSubmit} className="space-y-5">
+      {/* TAB 1: POST / EDIT EVENT */}
+      {subTab === 'event' && (
+        <section className="zine-card rounded-[30px] overflow-hidden">
+          <div
+            className={`h-[4px] w-full ${hTone === 'hold-space' ? 'bg-[#5B4B7A]/70' : 'rainbow-top-stripe'}`}
+            aria-hidden="true"
+          />
+          <form onSubmit={handleHangoutSubmit} className="p-6 sm:p-8 space-y-5">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display text-2xl font-semibold text-[#1E2620]">
-                {editingHangoutId ? 'Edit Hangout Details' : 'Post a New Hangout'}
+                {editingHangoutId ? 'Edit Event Details' : 'Post an Event'}
               </h2>
               {editingHangoutId && (
                 <button
@@ -404,13 +449,44 @@ export function StudioView({
                 </span>
                 <button
                   type="button"
-                  onClick={onOpenHangouts}
+                  onClick={onOpenEvents}
                   className="px-3.5 py-1.5 rounded-full bg-[#254D32] text-[#FCF9F3] text-xs font-semibold"
                 >
-                  View on Picnic Board
+                  View Upcoming Events
                 </button>
               </div>
             )}
+
+            {/* Event Tone Selector */}
+            <div className="space-y-2">
+              <span className="block text-sm font-semibold text-[#1E2620]">Event Tone *</span>
+              <div role="group" aria-label="Choose event tone" className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  aria-pressed={hTone === 'frolic'}
+                  onClick={() => setHTone('frolic')}
+                  className={`px-4 py-2.5 rounded-full text-sm font-semibold border transition-colors ${
+                    hTone === 'frolic'
+                      ? 'rainbow-pill-bg text-[#1E2620] border-[#1E2620]'
+                      : 'bg-[#FCF9F3] text-[#5A665D] border-[#1E2620]/12 hover:text-[#1E2620]'
+                  }`}
+                >
+                  🌈 Frolic &amp; Play
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={hTone === 'hold-space'}
+                  onClick={() => setHTone('hold-space')}
+                  className={`px-4 py-2.5 rounded-full text-sm font-semibold border transition-colors ${
+                    hTone === 'hold-space'
+                      ? 'bg-[#F1EAFC] text-[#4B3073] border-[#4B3073]'
+                      : 'bg-[#FCF9F3] text-[#5A665D] border-[#1E2620]/12 hover:text-[#1E2620]'
+                  }`}
+                >
+                  🪷 Hold Space
+                </button>
+              </div>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5 md:col-span-2">
@@ -422,14 +498,14 @@ export function StudioView({
                   type="text"
                   value={hTitle}
                   onChange={(e) => setHTitle(e.target.value)}
-                  placeholder="e.g. Afternoon Origami & Iced Tea Hangout"
+                  placeholder="e.g. Sunday Origami, Squirrels & Iced Filter Kaapi"
                   className="w-full rounded-2xl bg-[#FCF9F3] border border-[#1E2620]/15 px-4 py-3 text-sm text-[#1E2620] focus:outline-none focus:border-[#1E2620]"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label htmlFor="studio-h-date" className="block text-sm font-semibold text-[#1E2620]">
-                  Date & Time *
+                  Date &amp; Time *
                 </label>
                 <input
                   id="studio-h-date"
@@ -501,6 +577,47 @@ export function StudioView({
                 />
               </div>
 
+              {/* BLR Nearest Metro & Rain Plan */}
+              <div className="space-y-1.5">
+                <label htmlFor="studio-h-metro" className="block text-sm font-semibold text-[#1E2620]">
+                  Nearest Metro / Transit (optional)
+                </label>
+                <div className="flex gap-2">
+                  <select
+                    aria-label="Metro line color"
+                    value={hMetroLine}
+                    onChange={(e) => setHMetroLine(e.target.value as MetroLine)}
+                    className="rounded-2xl bg-[#FCF9F3] border border-[#1E2620]/15 px-3 py-3 text-xs font-medium text-[#1E2620] focus:outline-none focus:border-[#1E2620]"
+                  >
+                    <option value="purple">🟣 Purple</option>
+                    <option value="green">🟢 Green</option>
+                    <option value="bus">🚌 Bus/Auto</option>
+                  </select>
+                  <input
+                    id="studio-h-metro"
+                    type="text"
+                    value={hMetroLabel}
+                    onChange={(e) => setHMetroLabel(e.target.value)}
+                    placeholder="e.g. Cubbon Park Metro · 5 min walk"
+                    className="flex-1 min-w-0 rounded-2xl bg-[#FCF9F3] border border-[#1E2620]/15 px-4 py-3 text-sm text-[#1E2620] focus:outline-none focus:border-[#1E2620]"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="studio-h-rain" className="block text-sm font-semibold text-[#1E2620]">
+                  4 PM Rain Plan (optional)
+                </label>
+                <input
+                  id="studio-h-rain"
+                  type="text"
+                  value={hRainPlan}
+                  onChange={(e) => setHRainPlan(e.target.value)}
+                  placeholder="e.g. Rain backup: covered Bandstand pavilion"
+                  className="w-full rounded-2xl bg-[#FCF9F3] border border-[#1E2620]/15 px-4 py-3 text-sm text-[#1E2620] focus:outline-none focus:border-[#1E2620]"
+                />
+              </div>
+
               <div className="space-y-2 md:col-span-2">
                 <span className="block text-sm font-semibold text-[#1E2620]">Vibe Tags</span>
                 <div className="flex flex-wrap gap-2">
@@ -527,7 +644,7 @@ export function StudioView({
 
               <div className="space-y-1.5 md:col-span-2">
                 <label htmlFor="studio-h-access" className="block text-sm font-semibold text-[#1E2620]">
-                  Accessibility & Comfort Notes (comma-separated)
+                  Accessibility &amp; Comfort Notes (comma-separated)
                 </label>
                 <input
                   id="studio-h-access"
@@ -580,20 +697,24 @@ export function StudioView({
                 type="submit"
                 className="spring-btn px-6 py-3 rounded-full text-sm font-semibold bg-[#1E2620] text-[#FCF9F3] hover:bg-[#2F3B32]"
               >
-                {editingHangoutId ? 'Save Hangout Changes' : 'Publish Hangout'}
+                {editingHangoutId ? 'Save Event Changes' : 'Publish Event'}
               </button>
             </div>
           </form>
         </section>
       )}
 
-      {/* TAB 2: PUBLISH / EDIT ZINE ARTICLE */}
-      {subTab === 'article' && (
-        <section className="zine-card rounded-[30px] p-6 sm:p-8">
-          <form onSubmit={handleArticleSubmit} className="space-y-5">
+      {/* TAB 2: WRITE / EDIT BLOG POST */}
+      {subTab === 'blog' && (
+        <section className="zine-card rounded-[30px] overflow-hidden">
+          <div
+            className={`h-[4px] w-full ${aTone === 'real-talk' ? 'bg-[#5B4B7A]/70' : 'rainbow-top-stripe'}`}
+            aria-hidden="true"
+          />
+          <form onSubmit={handleArticleSubmit} className="p-6 sm:p-8 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-display text-2xl font-semibold text-[#1E2620]">
-                {editingArticleId ? 'Edit Zine Dispatch' : 'Publish a Zine Article'}
+                {editingArticleId ? 'Edit Blog Post' : 'Write a Blog Post'}
               </h2>
               <div className="flex items-center gap-2">
                 <button
@@ -628,29 +749,60 @@ export function StudioView({
               >
                 <span className="flex items-center gap-2">
                   <Check className="w-4 h-4" />
-                  Published to The Dispatch!
+                  Published to The Blog!
                 </span>
                 <button
                   type="button"
                   onClick={() => onOpenArticle(aSuccessId)}
                   className="px-3.5 py-1.5 rounded-full bg-[#254D32] text-[#FCF9F3] text-xs font-semibold"
                 >
-                  Read Published Essay
+                  Read Published Post
                 </button>
               </div>
             )}
 
+            {/* Blog Tone Selector */}
+            <div className="space-y-2">
+              <span className="block text-sm font-semibold text-[#1E2620]">Post Tone *</span>
+              <div role="group" aria-label="Choose blog post tone" className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  aria-pressed={aTone === 'light-punny'}
+                  onClick={() => handleToneChangeForBlog('light-punny')}
+                  className={`px-4 py-2.5 rounded-full text-sm font-semibold border transition-colors ${
+                    aTone === 'light-punny'
+                      ? 'bg-[#FDF3D7] text-[#6E5010] border-[#6E5010]'
+                      : 'bg-[#FCF9F3] text-[#5A665D] border-[#1E2620]/12 hover:text-[#1E2620]'
+                  }`}
+                >
+                  ✨ Light &amp; Punny
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={aTone === 'real-talk'}
+                  onClick={() => handleToneChangeForBlog('real-talk')}
+                  className={`px-4 py-2.5 rounded-full text-sm font-semibold border transition-colors ${
+                    aTone === 'real-talk'
+                      ? 'bg-[#F1EAFC] text-[#4B3073] border-[#4B3073]'
+                      : 'bg-[#FCF9F3] text-[#5A665D] border-[#1E2620]/12 hover:text-[#1E2620]'
+                  }`}
+                >
+                  🕯️ Real Talk
+                </button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5 md:col-span-2">
                 <label htmlFor="studio-a-title" className="block text-sm font-semibold text-[#1E2620]">
-                  Article Title *
+                  Post Title *
                 </label>
                 <input
                   id="studio-a-title"
                   type="text"
                   value={aTitle}
                   onChange={(e) => setATitle(e.target.value)}
-                  placeholder="e.g. A Love Letter to Neighborhood Filter Coffee"
+                  placeholder="e.g. A Love Letter to Neighborhood Filter Kaapi"
                   className="w-full rounded-2xl bg-[#FCF9F3] border border-[#1E2620]/15 px-4 py-3 text-sm text-[#1E2620] focus:outline-none focus:border-[#1E2620]"
                 />
               </div>
@@ -782,7 +934,7 @@ export function StudioView({
                     value={aBody}
                     onChange={(e) => setABody(e.target.value)}
                     placeholder={
-                      'Write your essay here...\n\n## A Section Heading\n\n> A gentle pull quote worth lingering over.\n\n- A practical tip for readers'
+                      'Write your essay here...\n\n## A Section Heading\n\n> A pull quote worth lingering over.\n\n- A practical note for readers'
                     }
                     className="w-full rounded-2xl bg-[#FCF9F3] border border-[#1E2620]/15 px-4 py-3 text-sm font-mono text-[#1E2620] focus:outline-none focus:border-[#1E2620]"
                   />
@@ -795,7 +947,7 @@ export function StudioView({
                 type="submit"
                 className="spring-btn px-6 py-3 rounded-full text-sm font-semibold bg-[#1E2620] text-[#FCF9F3] hover:bg-[#2F3B32]"
               >
-                {editingArticleId ? 'Save Essay Changes' : 'Publish to Zine'}
+                {editingArticleId ? 'Save Post Changes' : 'Publish to Blog'}
               </button>
             </div>
           </form>
@@ -805,16 +957,17 @@ export function StudioView({
       {/* TAB 3: MANAGE CONTENT */}
       {subTab === 'manage' && (
         <div className="space-y-6">
-          {/* Hangouts list */}
           <section className="zine-card rounded-[28px] p-6 space-y-4">
             <h2 className="font-display text-2xl font-semibold text-[#1E2620]">
-              Hangouts ({state.hangouts.length})
+              Events ({state.hangouts.length})
             </h2>
             <ul className="divide-y divide-[#1E2620]/8">
               {state.hangouts.map((h) => (
                 <li key={h.id} className="py-3.5 flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-semibold text-sm sm:text-base text-[#1E2620]">{h.title}</p>
+                    <p className="font-semibold text-sm sm:text-base text-[#1E2620]">
+                      {h.tone === 'hold-space' ? '🪷' : '🌈'} {h.title}
+                    </p>
                     <p className="text-xs text-[#5A665D]">
                       {h.dateTime} · Hosted by {h.host} {h.isCustom ? '· Created by you' : ''}
                     </p>
@@ -823,7 +976,7 @@ export function StudioView({
                     <button
                       type="button"
                       onClick={() => startEditingHangout(h)}
-                      aria-label={`Edit hangout '${h.title}'`}
+                      aria-label={`Edit event '${h.title}'`}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FCF9F3] border border-[#1E2620]/12 text-[#1E2620] hover:bg-[#FDF3D7]"
                     >
                       <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -832,7 +985,7 @@ export function StudioView({
                     <button
                       type="button"
                       onClick={() => onDeleteHangout(h.id)}
-                      aria-label={`Delete hangout '${h.title}'`}
+                      aria-label={`Delete event '${h.title}'`}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FCE8EA] text-[#7D2E3B] hover:bg-[#f8d7db]"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -844,16 +997,17 @@ export function StudioView({
             </ul>
           </section>
 
-          {/* Zine Articles list */}
           <section className="zine-card rounded-[28px] p-6 space-y-4">
             <h2 className="font-display text-2xl font-semibold text-[#1E2620]">
-              Zine Articles ({state.articles.length})
+              Blog Posts ({state.articles.length})
             </h2>
             <ul className="divide-y divide-[#1E2620]/8">
               {state.articles.map((a) => (
                 <li key={a.id} className="py-3.5 flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-semibold text-sm sm:text-base text-[#1E2620]">{a.title}</p>
+                    <p className="font-semibold text-sm sm:text-base text-[#1E2620]">
+                      {a.tone === 'real-talk' ? '🕯️' : '✨'} {a.title}
+                    </p>
                     <p className="text-xs text-[#5A665D]">
                       {a.category} · By {a.author} {a.isCustom ? '· Created by you' : ''}
                     </p>
@@ -862,7 +1016,7 @@ export function StudioView({
                     <button
                       type="button"
                       onClick={() => startEditingArticle(a)}
-                      aria-label={`Edit article '${a.title}'`}
+                      aria-label={`Edit blog post '${a.title}'`}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FCF9F3] border border-[#1E2620]/12 text-[#1E2620] hover:bg-[#FDF3D7]"
                     >
                       <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -871,7 +1025,7 @@ export function StudioView({
                     <button
                       type="button"
                       onClick={() => onDeleteArticle(a.id)}
-                      aria-label={`Delete article '${a.title}'`}
+                      aria-label={`Delete blog post '${a.title}'`}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FCE8EA] text-[#7D2E3B] hover:bg-[#f8d7db]"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -883,7 +1037,6 @@ export function StudioView({
             </ul>
           </section>
 
-          {/* Joy Wall Notes list */}
           <section className="zine-card rounded-[28px] p-6 space-y-4">
             <h2 className="font-display text-2xl font-semibold text-[#1E2620]">
               Joy Wall Notes ({state.joyNotes.length})
@@ -922,7 +1075,7 @@ export function StudioView({
               <span>100% Local-First Ownership</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E2620]">
-              Backup & Portability
+              Backup &amp; Portability
             </h2>
             <p className="text-sm sm:text-[15px] text-[#5A665D] leading-relaxed">
               Queer Frolic runs entirely in your browser with zero paid databases. Export everything
@@ -976,7 +1129,7 @@ export function StudioView({
             <div>
               <p className="text-sm font-semibold text-[#1E2620]">Reset to starter meadow</p>
               <p className="text-xs text-[#5A665D]">
-                Restores the original starter hangouts, essays, and joy wall notes.
+                Restores the original 6 BLR events, 6 dual-tone blog posts, and joy wall notes.
               </p>
             </div>
             {confirmReset ? (

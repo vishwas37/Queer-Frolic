@@ -9,6 +9,9 @@ import {
 import type {
   Affirmation,
   AppState,
+  ArticleReactionsState,
+  BlogTone,
+  EventTone,
   FlagPalette,
   FlagThemeId,
   FrolicBudget,
@@ -24,7 +27,7 @@ import type {
   ZineCategory,
 } from '../types/frolic';
 
-export const APP_STATE_VERSION = 1;
+export const APP_STATE_VERSION = 2;
 
 export function createInitialAppState(): AppState {
   return {
@@ -32,6 +35,7 @@ export function createInitialAppState(): AppState {
     flagTheme: 'sunlit-pride',
     hangouts: STARTER_HANGOUTS.map((h) => ({
       ...h,
+      nearestMetro: h.nearestMetro ? { ...h.nearestMetro } : undefined,
       accessibilityNotes: [...h.accessibilityNotes],
       vibes: [...h.vibes],
       potluckItems: h.potluckItems.map((p) => ({ ...p })),
@@ -54,9 +58,12 @@ export function filterHangouts(
   hangouts: Hangout[],
   searchQuery: string,
   activeVibe: HangoutVibe | 'All',
+  activeTone: EventTone | 'All' = 'All',
 ): Hangout[] {
   const normalized = searchQuery.trim().toLowerCase();
   return hangouts.filter((hangout) => {
+    const matchesTone = activeTone === 'All' || hangout.tone === activeTone;
+    if (!matchesTone) return false;
     const matchesVibe = activeVibe === 'All' || hangout.vibes.includes(activeVibe);
     if (!matchesVibe) return false;
     if (!normalized) return true;
@@ -66,6 +73,8 @@ export function filterHangouts(
       hangout.location,
       hangout.format,
       hangout.description,
+      hangout.nearestMetro?.label ?? '',
+      hangout.rainPlan ?? '',
       ...hangout.vibes,
       ...hangout.accessibilityNotes,
     ]
@@ -101,7 +110,7 @@ export function addPotluckItem(
   if (cleaned.length > 60) {
     return {
       state,
-      result: { valid: false, error: 'Keep potluck items under 60 characters.' },
+      result: { valid: false, error: 'Keep contribution items under 60 characters.' },
     };
   }
   const nextHangouts = state.hangouts.map((h) => {
@@ -189,18 +198,23 @@ export function toggleSavedFrolic(state: AppState, frolicId: string): AppState {
 export function filterArticles(
   articles: ZineArticle[],
   category: ZineCategory | 'All',
+  tone: BlogTone | 'All' = 'All',
 ): ZineArticle[] {
-  if (category === 'All') return articles;
-  return articles.filter((a) => a.category === category);
+  return articles.filter((article) => {
+    const matchesTone = tone === 'All' || article.tone === tone;
+    const matchesCat = category === 'All' || article.category === category;
+    return matchesTone && matchesCat;
+  });
 }
 
 export function toggleArticleReaction(
   state: AppState,
   articleId: string,
-  reactionKey: 'warmed' | 'needed' | 'saved',
+  reactionKey: keyof ArticleReactionsState,
 ): AppState {
-  const current = state.articleReactions[articleId] ?? {
-    warmed: false,
+  const current: ArticleReactionsState = state.articleReactions[articleId] ?? {
+    loved: false,
+    localOrResonant: false,
     needed: false,
     saved: false,
   };
@@ -256,19 +270,20 @@ export function parseArticleMarkdown(markdown: string): MarkdownBlock[] {
 }
 
 export function formatArticleAsMarkdown(article: ZineArticle): string {
+  const toneLabel = article.tone === 'real-talk' ? 'Real Talk' : 'Light & Punny';
   return [
     `# ${article.title}`,
     '',
     `> ${article.subtitle}`,
     '',
-    `**By:** ${article.author} · **Category:** ${article.category} · **Published:** ${article.publishedDate} · **Read time:** ${article.readTime}`,
+    `**By:** ${article.author} · **Tone:** ${toneLabel} · **Category:** ${article.category} · **Published:** ${article.publishedDate} · **Read time:** ${article.readTime}`,
     '',
     '---',
     '',
     article.bodyMarkdown.trim(),
     '',
     '---',
-    '_Downloaded from Queer Frolic — A sunlit corner of the internet for queer joy, slow hangouts, and creative mischief._',
+    '_Downloaded from Queer Frolic — Made with filter kaapi & questionable puns in Bengaluru._',
   ].join('\n');
 }
 
@@ -339,7 +354,7 @@ export function parseAndValidateBackup(
   ) {
     return {
       ok: false,
-      error: 'Backup is missing hangouts, articles, or joy wall notes.',
+      error: 'Backup is missing events, blog posts, or joy wall notes.',
     };
   }
 
@@ -356,18 +371,77 @@ export function parseAndValidateBackup(
       )
     : [];
 
+  // Normalize v1 backups gracefully
+  const normalizedHangouts: Hangout[] = (candidate.hangouts as Partial<Hangout>[]).map((h, i) => ({
+    id: h.id ?? `event-imported-${i}`,
+    title: h.title ?? 'Untitled Event',
+    tone: h.tone === 'hold-space' ? 'hold-space' : 'frolic',
+    dateSticker: h.dateSticker ?? 'SOON',
+    dateTime: h.dateTime ?? 'TBD',
+    host: h.host ?? 'Community Host',
+    location: h.location ?? 'Bengaluru',
+    format: h.format ?? 'In-Person Park',
+    nearestMetro: h.nearestMetro,
+    rainPlan: h.rainPlan,
+    accessibilityNotes: Array.isArray(h.accessibilityNotes) ? h.accessibilityNotes : [],
+    vibes: Array.isArray(h.vibes) ? h.vibes : ['Outdoors & Picnics'],
+    description: h.description ?? '',
+    baseAttendees: typeof h.baseAttendees === 'number' ? h.baseAttendees : 1,
+    potluckItems: Array.isArray(h.potluckItems) ? h.potluckItems : [],
+    tint: h.tint ?? 'sage',
+    isCustom: h.isCustom,
+    createdAt: h.createdAt ?? new Date().toISOString(),
+  }));
+
+  const normalizedArticles: ZineArticle[] = (
+    candidate.articles as (Partial<ZineArticle> & {
+      baseWarmHearts?: number;
+      baseNeededThis?: number;
+    })[]
+  ).map((a, i) => ({
+    id: a.id ?? `blog-imported-${i}`,
+    title: a.title ?? 'Untitled Post',
+    subtitle: a.subtitle ?? '',
+    author: a.author ?? 'Contributor',
+    tone: a.tone === 'real-talk' ? 'real-talk' : 'light-punny',
+    category: a.category ?? 'Queer Joy',
+    readTime: a.readTime ?? '4 min read',
+    publishedDate: a.publishedDate ?? 'December 2026',
+    pullQuote: a.pullQuote ?? a.subtitle ?? '',
+    bodyMarkdown: a.bodyMarkdown ?? '',
+    tint: a.tint ?? 'coral',
+    illustration: a.illustration ?? 'meadow-sun',
+    baseLoved: typeof a.baseLoved === 'number' ? a.baseLoved : (a.baseWarmHearts ?? 10),
+    baseLocalOrResonant: typeof a.baseLocalOrResonant === 'number' ? a.baseLocalOrResonant : 8,
+    baseNeededToday: typeof a.baseNeededToday === 'number' ? a.baseNeededToday : (a.baseNeededThis ?? 6),
+    isCustom: a.isCustom,
+  }));
+
+  const rawReactions =
+    candidate.articleReactions && typeof candidate.articleReactions === 'object'
+      ? (candidate.articleReactions as Record<string, Record<string, boolean>>)
+      : {};
+  const normalizedReactions: Record<string, ArticleReactionsState> = {};
+  for (const [id, val] of Object.entries(rawReactions)) {
+    if (val && typeof val === 'object') {
+      normalizedReactions[id] = {
+        loved: Boolean(val.loved ?? val.warmed),
+        localOrResonant: Boolean(val.localOrResonant),
+        needed: Boolean(val.needed),
+        saved: Boolean(val.saved),
+      };
+    }
+  }
+
   const nextState: AppState = {
     version: APP_STATE_VERSION,
     flagTheme,
-    hangouts: candidate.hangouts as Hangout[],
+    hangouts: normalizedHangouts,
     rsvpIds: Array.isArray(candidate.rsvpIds)
       ? candidate.rsvpIds.filter((id): id is string => typeof id === 'string')
       : [],
-    articles: candidate.articles as ZineArticle[],
-    articleReactions:
-      candidate.articleReactions && typeof candidate.articleReactions === 'object'
-        ? (candidate.articleReactions as AppState['articleReactions'])
-        : {},
+    articles: normalizedArticles,
+    articleReactions: normalizedReactions,
     joyNotes: candidate.joyNotes as JoyNote[],
     likedNoteIds: Array.isArray(candidate.likedNoteIds)
       ? candidate.likedNoteIds.filter((id): id is string => typeof id === 'string')

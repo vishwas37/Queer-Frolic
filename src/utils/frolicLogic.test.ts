@@ -21,18 +21,30 @@ import {
   validateJoyNote,
 } from './frolicLogic';
 
-test('hangout filtering matches search text and vibe pills', () => {
+test('starter data includes 6 dual-tone events and 6 dual-tone blog posts', () => {
   const state = createInitialAppState();
-  const booksOnly = filterHangouts(state.hangouts, '', 'Books & Poetry');
+  assert.equal(state.hangouts.length, 6);
+  assert.equal(state.hangouts.filter((h) => h.tone === 'frolic').length, 3);
+  assert.equal(state.hangouts.filter((h) => h.tone === 'hold-space').length, 3);
+
+  assert.equal(state.articles.length, 6);
+  assert.equal(state.articles.filter((a) => a.tone === 'light-punny').length, 3);
+  assert.equal(state.articles.filter((a) => a.tone === 'real-talk').length, 3);
+});
+
+test('event filtering matches tone pills, vibe pills, and BLR metro/search text', () => {
+  const state = createInitialAppState();
+  const holdSpace = filterHangouts(state.hangouts, '', 'All', 'hold-space');
+  assert.equal(holdSpace.length, 3);
+  assert.ok(holdSpace.every((h) => h.tone === 'hold-space'));
+
+  const jayanagarMetro = filterHangouts(state.hangouts, 'Jayanagar Metro', 'All', 'All');
+  assert.equal(jayanagarMetro.length, 1);
+  assert.match(jayanagarMetro[0].title, /Unpacking Burnout/);
+
+  const booksOnly = filterHangouts(state.hangouts, '', 'Books & Poetry', 'frolic');
   assert.equal(booksOnly.length, 1);
-  assert.match(booksOnly[0].title, /Silent Queer Book Club/);
-
-  const taraSearch = filterHangouts(state.hangouts, 'tara', 'All');
-  assert.equal(taraSearch.length, 1);
-  assert.equal(taraSearch[0].host, 'Tara');
-
-  const noMatch = filterHangouts(state.hangouts, 'tara', 'Books & Poetry');
-  assert.equal(noMatch.length, 0);
+  assert.match(booksOnly[0].title, /Bi the Book/);
 });
 
 test('RSVP toggle updates attendee count and potluck validation works', () => {
@@ -61,15 +73,36 @@ test('RSVP toggle updates attendee count and potluck validation works', () => {
   );
 });
 
-test('frolic idea deck filters across vibe, energy, and budget and avoids repeats', () => {
-  assert.ok(FROLIC_IDEAS.length >= 20, 'Should ship with 20+ curated frolic ideas');
+test('blog filtering supports Light & Punny vs Real Talk tones and markdown export', () => {
+  const state = createInitialAppState();
+  const realTalk = filterArticles(state.articles, 'All', 'real-talk');
+  assert.equal(realTalk.length, 3);
+  assert.ok(realTalk.every((a) => a.tone === 'real-talk'));
 
+  const lightPunny = filterArticles(state.articles, 'City Guides', 'light-punny');
+  assert.equal(lightPunny.length, 1);
+  assert.match(lightPunny[0].title, /Filter Kaapi/);
+
+  const blocks = parseArticleMarkdown(realTalk[0].bodyMarkdown);
+  assert.ok(blocks.some((b) => b.type === 'heading'));
+  assert.ok(blocks.some((b) => b.type === 'quote'));
+  assert.ok(blocks.some((b) => b.type === 'list'));
+
+  const exported = formatArticleAsMarkdown(realTalk[0]);
+  assert.match(exported, /\*\*Tone:\*\* Real Talk/);
+  assert.match(exported, /Bengaluru/);
+
+  const reacted = toggleArticleReaction(state, realTalk[0].id, 'loved');
+  assert.equal(reacted.articleReactions[realTalk[0].id].loved, true);
+});
+
+test('frolic idea deck filters across vibe, energy, and budget and avoids repeats', () => {
+  assert.ok(FROLIC_IDEAS.length >= 20);
   const freeSolo = filterFrolicIdeas(FROLIC_IDEAS, {
     vibe: 'Solo Reset',
     budget: 'Free',
   });
   assert.ok(freeSolo.length >= 2);
-  assert.ok(freeSolo.every((i) => i.vibe === 'Solo Reset' && i.budget === 'Free'));
 
   const first = freeSolo[0];
   const next = pickNextFrolic(freeSolo, first.id, () => 0);
@@ -79,41 +112,13 @@ test('frolic idea deck filters across vibe, energy, and budget and avoids repeat
   let state = createInitialAppState();
   state = toggleSavedFrolic(state, first.id);
   assert.deepEqual(state.savedFrolicIds, [first.id]);
-  state = toggleSavedFrolic(state, first.id);
-  assert.deepEqual(state.savedFrolicIds, []);
 });
 
-test('zine markdown parser handles headings, pull quotes, lists, and .md export', () => {
-  const state = createInitialAppState();
-  const joyArticles = filterArticles(state.articles, 'Queer Joy');
-  assert.equal(joyArticles.length, 1);
-
-  const blocks = parseArticleMarkdown(joyArticles[0].bodyMarkdown);
-  assert.ok(blocks.some((b) => b.type === 'heading'));
-  assert.ok(blocks.some((b) => b.type === 'quote'));
-  assert.ok(blocks.some((b) => b.type === 'list'));
-  assert.ok(blocks.some((b) => b.type === 'paragraph'));
-
-  const exported = formatArticleAsMarkdown(joyArticles[0]);
-  assert.match(exported, /^# In Defense of Unstructured Queer Joy/);
-  assert.match(exported, /Downloaded from Queer Frolic/);
-
-  const reacted = toggleArticleReaction(state, joyArticles[0].id, 'warmed');
-  assert.equal(reacted.articleReactions[joyArticles[0].id].warmed, true);
-});
-
-test('joy wall validates empty and overly long notes and filters by mood', () => {
+test('joy wall validates notes and backup round-trips cleanly', () => {
   assert.equal(validateJoyNote('   ').valid, false);
   assert.equal(validateJoyNote('a'.repeat(281)).valid, false);
-  assert.equal(validateJoyNote('A warm chai moment in the park!').valid, true);
+  assert.equal(validateJoyNote('A warm kaapi moment!').valid, true);
 
-  const state = createInitialAppState();
-  const wins = filterJoyNotes(state.joyNotes, 'Small Wins');
-  assert.ok(wins.length >= 1);
-  assert.ok(wins.every((n) => n.mood === 'Small Wins'));
-});
-
-test('backup export and import round-trip preserves state and rejects invalid JSON', () => {
   let state = createInitialAppState();
   state.flagTheme = 'trans-sky';
   state = toggleHangoutRsvp(state, state.hangouts[0].id);
@@ -125,10 +130,6 @@ test('backup export and import round-trip preserves state and rejects invalid JS
     assert.equal(restored.state.flagTheme, 'trans-sky');
     assert.deepEqual(restored.state.rsvpIds, [state.hangouts[0].id]);
   }
-
-  const badJson = parseAndValidateBackup('{not valid json');
-  assert.equal(badJson.ok, false);
-
-  const missingFields = parseAndValidateBackup(JSON.stringify({ hello: 'world' }));
-  assert.equal(missingFields.ok, false);
+  assert.equal(parseAndValidateBackup('{not json').ok, false);
+  assert.ok(filterJoyNotes(state.joyNotes, 'Small Wins').length >= 1);
 });

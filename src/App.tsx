@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type {
   AppState,
+  ArticleReactionsState,
   FlagThemeId,
   Hangout,
   JoyMood,
@@ -20,7 +21,7 @@ import {
 } from './utils/frolicLogic';
 import { loadAppState, saveAppState } from './utils/storage';
 import { Navbar } from './components/Navbar';
-import { DaisyPrismLogo, WavyDivider } from './components/Illustrations';
+import { DaisyPrismLogo } from './components/Illustrations';
 import { HomeView } from './views/HomeView';
 import { HangoutsView } from './views/HangoutsView';
 import { ZineView } from './views/ZineView';
@@ -32,14 +33,14 @@ export default function App() {
   const [state, setState] = useState<AppState>(() => loadAppState());
   const [activeTab, setActiveTab] = useState<TabId>('home');
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
-  const [studioInitialTab, setStudioInitialTab] = useState<StudioSubTab>('hangout');
+  const [studioInitialTab, setStudioInitialTab] = useState<StudioSubTab>('event');
 
   // Persist every state change to localStorage
   useEffect(() => {
     saveAppState(state);
   }, [state]);
 
-  // Apply active queer flag theme CSS variables to :root
+  // Apply active 6-band queer flag theme CSS variables to :root
   useEffect(() => {
     const palette = getFlagPalette(state.flagTheme);
     const root = document.documentElement;
@@ -48,6 +49,7 @@ export default function App() {
     root.style.setProperty('--flag-3', palette.ribbonStops[2]);
     root.style.setProperty('--flag-4', palette.ribbonStops[3]);
     root.style.setProperty('--flag-5', palette.ribbonStops[4]);
+    root.style.setProperty('--flag-6', palette.ribbonStops[5]);
     root.style.setProperty('--flag-wash-1', palette.washColors[0]);
     root.style.setProperty('--flag-wash-2', palette.washColors[1]);
     root.style.setProperty('--flag-wash-3', palette.washColors[2]);
@@ -60,7 +62,7 @@ export default function App() {
 
   const handleSelectTab = (tab: TabId) => {
     setActiveTab(tab);
-    if (tab !== 'zine') {
+    if (tab !== 'blog') {
       setSelectedArticleId(null);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -68,7 +70,7 @@ export default function App() {
 
   const handleOpenArticle = (articleId: string) => {
     setSelectedArticleId(articleId);
-    setActiveTab('zine');
+    setActiveTab('blog');
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -106,7 +108,7 @@ export default function App() {
 
   const handleToggleArticleReaction = (
     articleId: string,
-    key: 'warmed' | 'needed' | 'saved',
+    key: keyof ArticleReactionsState,
   ) => {
     setState((prev) => toggleArticleReaction(prev, articleId, key));
   };
@@ -223,31 +225,33 @@ export default function App() {
             articles={state.articles}
             savedFrolicIds={state.savedFrolicIds}
             onToggleRsvp={handleToggleRsvp}
+            onAddPotluck={handleAddPotluck}
+            onRemovePotluck={handleRemovePotluck}
             onToggleSaveFrolic={handleToggleSaveFrolic}
             onNavigate={handleSelectTab}
             onOpenArticle={handleOpenArticle}
           />
         )}
 
-        {activeTab === 'hangouts' && (
+        {activeTab === 'events' && (
           <HangoutsView
             hangouts={state.hangouts}
             rsvpIds={state.rsvpIds}
             onToggleRsvp={handleToggleRsvp}
             onAddPotluck={handleAddPotluck}
             onRemovePotluck={handleRemovePotluck}
-            onOpenHostStudio={() => handleOpenStudio('hangout')}
+            onOpenHostStudio={() => handleOpenStudio('event')}
           />
         )}
 
-        {activeTab === 'zine' && (
+        {activeTab === 'blog' && (
           <ZineView
             articles={state.articles}
             selectedArticleId={selectedArticleId}
             onSelectArticle={setSelectedArticleId}
             articleReactions={state.articleReactions}
             onToggleReaction={handleToggleArticleReaction}
-            onOpenWriteStudio={() => handleOpenStudio('article')}
+            onOpenWriteStudio={() => handleOpenStudio('blog')}
           />
         )}
 
@@ -283,21 +287,22 @@ export default function App() {
             onDeleteJoyNote={handleDeleteJoyNote}
             onImportState={handleImportState}
             onResetAll={handleResetAll}
-            onOpenHangouts={() => handleSelectTab('hangouts')}
+            onOpenEvents={() => handleSelectTab('events')}
             onOpenArticle={handleOpenArticle}
           />
         )}
       </main>
 
       <footer className="mt-auto w-full max-w-6xl mx-auto px-4 sm:px-6 pb-10">
-        <WavyDivider className="mb-8" />
+        {/* Subtle rainbow bar accent */}
+        <div className="h-1.5 w-full rounded-full flag-ribbon-gradient opacity-85 mb-8" aria-hidden="true" />
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <DaisyPrismLogo className="w-8 h-8 shrink-0" />
             <div>
               <p className="font-display text-lg font-semibold text-[#1E2620]">Queer Frolic</p>
               <p className="text-xs text-[#5A665D]">
-                A sunlit corner of the internet for queer joy, slow hangouts, and creative mischief.
+                Made with filter kaapi &amp; questionable puns in Bengaluru.
               </p>
             </div>
           </div>
@@ -305,18 +310,18 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#5A665D]">
             <button
               type="button"
-              onClick={() => handleSelectTab('hangouts')}
+              onClick={() => handleSelectTab('events')}
               className="hover:text-[#1E2620] transition-colors"
             >
-              Picnic Board
+              Events
             </button>
             <span aria-hidden="true">·</span>
             <button
               type="button"
-              onClick={() => handleSelectTab('zine')}
+              onClick={() => handleSelectTab('blog')}
               className="hover:text-[#1E2620] transition-colors"
             >
-              The Dispatch
+              Blog
             </button>
             <span aria-hidden="true">·</span>
             <button
@@ -325,6 +330,14 @@ export default function App() {
               className="hover:text-[#1E2620] transition-colors"
             >
               Joy Wall
+            </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => handleSelectTab('playground')}
+              className="hover:text-[#1E2620] transition-colors"
+            >
+              Playground
             </button>
             <span aria-hidden="true">·</span>
             <button

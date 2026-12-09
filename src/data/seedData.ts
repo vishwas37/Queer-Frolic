@@ -17,35 +17,35 @@ export const PASTEL_TINT_STYLES: Record<
     ink: '#254D32',
     border: 'rgba(37, 77, 50, 0.14)',
     label: 'Meadow Sage',
-    swatch: '#9FD3B4',
+    swatch: '#7EC89B',
   },
   marigold: {
     bg: '#FDF3D7',
     ink: '#6E5010',
     border: 'rgba(110, 80, 16, 0.15)',
     label: 'Butter Marigold',
-    swatch: '#F7D486',
+    swatch: '#F5D76E',
   },
   coral: {
     bg: '#FCE8EA',
     ink: '#7D2E3B',
     border: 'rgba(125, 46, 59, 0.14)',
     label: 'Coral Blush',
-    swatch: '#F29CA3',
+    swatch: '#F07C8E',
   },
   sky: {
     bg: '#EAEFFD',
     ink: '#2D3E75',
     border: 'rgba(45, 62, 117, 0.14)',
     label: 'Periwinkle Sky',
-    swatch: '#9EC5EB',
+    swatch: '#7EB5E8',
   },
   lavender: {
     bg: '#F1EAFC',
     ink: '#4B3073',
     border: 'rgba(75, 48, 115, 0.14)',
     label: 'Lavender Mist',
-    swatch: '#C5B0E6',
+    swatch: '#B595E0',
   },
 };
 
@@ -55,22 +55,23 @@ export const FLAG_PALETTES: FlagPalette[] = [
     name: 'Sunlit Pride',
     shortName: 'Sunlit Pride',
     colors: [
-      { name: 'Coral', hex: '#F29CA3' },
-      { name: 'Marigold', hex: '#F7D486' },
-      { name: 'Sage', hex: '#9FD3B4' },
-      { name: 'Sky', hex: '#9EC5EB' },
-      { name: 'Lavender', hex: '#C5B0E6' },
+      { name: 'Coral Rose', hex: '#F07C8E' },
+      { name: 'Apricot', hex: '#F6B26B' },
+      { name: 'Marigold', hex: '#F5D76E' },
+      { name: 'Meadow Green', hex: '#7EC89B' },
+      { name: 'Sky Blue', hex: '#7EB5E8' },
+      { name: 'Iris Violet', hex: '#B595E0' },
     ],
-    ribbonStops: ['#F29CA3', '#F7D486', '#9FD3B4', '#9EC5EB', '#C5B0E6'],
+    ribbonStops: ['#F07C8E', '#F6B26B', '#F5D76E', '#7EC89B', '#7EB5E8', '#B595E0'],
     washColors: [
-      'rgba(242, 156, 163, 0.24)',
-      'rgba(247, 212, 134, 0.28)',
-      'rgba(159, 211, 180, 0.24)',
+      'rgba(240, 124, 142, 0.22)',
+      'rgba(245, 215, 110, 0.26)',
+      'rgba(126, 200, 155, 0.22)',
     ],
     accentBg: '#E7F2EA',
     accentInk: '#254D32',
     history:
-      'Inspired by Gilbert Baker’s 1978 rainbow banner, softened into sunlit picnic hues. A gentle nod to warmth, healing, nature, serenity, and queer spirit.',
+      'Inspired by Gilbert Baker’s 1978 rainbow banner, rendered in a lush 6-band sunlit prism. A joyful nod to life, warmth, sunlight, nature, serenity, and queer spirit.',
   },
   {
     id: 'sapphic-sunset',
@@ -83,7 +84,7 @@ export const FLAG_PALETTES: FlagPalette[] = [
       { name: 'Rose', hex: '#E8A2BE' },
       { name: 'Berry', hex: '#C280A5' },
     ],
-    ribbonStops: ['#EB9C86', '#F6C7A6', '#FFFDF9', '#E8A2BE', '#C280A5'],
+    ribbonStops: ['#EB9C86', '#F6C7A6', '#FFFDF9', '#F2BDD2', '#E8A2BE', '#C280A5'],
     washColors: [
       'rgba(235, 156, 134, 0.26)',
       'rgba(246, 199, 166, 0.28)',
@@ -103,7 +104,7 @@ export const FLAG_PALETTES: FlagPalette[] = [
       { name: 'Cotton Pink', hex: '#F5B8CA' },
       { name: 'Cloud', hex: '#FFFFFF' },
     ],
-    ribbonStops: ['#A4D4F2', '#F5B8CA', '#FFFFFF', '#F5B8CA', '#A4D4F2'],
+    ribbonStops: ['#8ECAEF', '#A4D4F2', '#F5B8CA', '#FFFFFF', '#F5B8CA', '#8ECAEF'],
     washColors: [
       'rgba(164, 212, 242, 0.30)',
       'rgba(245, 184, 202, 0.28)',
@@ -123,7 +124,7 @@ export const FLAG_PALETTES: FlagPalette[] = [
       { name: 'Periwinkle', hex: '#C1ACE3' },
       { name: 'Cornflower', hex: '#9BB9EA' },
     ],
-    ribbonStops: ['#E69EBD', '#E69EBD', '#C1ACE3', '#9BB9EA', '#9BB9EA'],
+    ribbonStops: ['#E69EBD', '#E69EBD', '#D2A6D2', '#C1ACE3', '#9BB9EA', '#88ACE8'],
     washColors: [
       'rgba(230, 158, 189, 0.25)',
       'rgba(193, 172, 227, 0.28)',
@@ -144,7 +145,7 @@ export const FLAG_PALETTES: FlagPalette[] = [
       { name: 'Lilac', hex: '#C7B2E6' },
       { name: 'Charcoal Plum', hex: '#4A3F52' },
     ],
-    ribbonStops: ['#F6E39C', '#FFFDF9', '#C7B2E6', '#9C88B8', '#4A3F52'],
+    ribbonStops: ['#F6E39C', '#F8ECB7', '#FFFDF9', '#C7B2E6', '#8E78AD', '#4A3F52'],
     washColors: [
       'rgba(246, 227, 156, 0.30)',
       'rgba(199, 178, 230, 0.26)',
@@ -165,7 +166,7 @@ export const FLAG_PALETTES: FlagPalette[] = [
       { name: 'Lavender', hex: '#C7B4E3' },
       { name: 'Plum', hex: '#5C4B66' },
     ],
-    ribbonStops: ['#A6D4B6', '#D8DCE0', '#FFFDF9', '#C7B4E3', '#5C4B66'],
+    ribbonStops: ['#8DC9A2', '#A6D4B6', '#D8DCE0', '#FFFDF9', '#C7B4E3', '#5C4B66'],
     washColors: [
       'rgba(166, 212, 182, 0.28)',
       'rgba(199, 180, 227, 0.26)',
@@ -180,215 +181,405 @@ export const FLAG_PALETTES: FlagPalette[] = [
 
 export const STARTER_HANGOUTS: Hangout[] = [
   {
-    id: 'hangout-sketchbook-chai',
-    title: 'Sunday Sketchbook & Chai Picnic',
+    id: 'event-sketchbook-squirrels-chai',
+    title: 'Sunday Sketchbook, Squirrels & Chai Picnic',
+    tone: 'frolic',
     dateSticker: 'SUN · 14 DEC',
     dateTime: 'Sunday, Dec 14 · 3:30 PM – 6:30 PM',
     host: 'Meera & Dev',
     location: 'Cubbon Park Bandstand Lawn',
     format: 'In-Person Park',
+    nearestMetro: { line: 'purple', label: 'Cubbon Park Metro · 5 min walk' },
+    rainPlan: 'Rain backup: Press Club covered steps',
     accessibilityNotes: [
-      'Step-free grass & paved path access',
+      'Step-free paved path & shaded grass',
       'Quiet drawing blanket set aside',
       'Sober-friendly & dog-welcome',
     ],
     vibes: ['Outdoors & Picnics', 'Low-Sensory / Quiet'],
     description:
-      'Bring whatever you like to doodle on—watercolors, sticker journals, knitting, or just a thermos and sunglasses. Zero skill required; bad drawings of park squirrels are actively cheered on.',
-    baseAttendees: 14,
+      'Zero drawing skill required—questionable doodles of park dogs and overly confident Cubbon squirrels are actively celebrated. Bring watercolors, sticker journals, or just a thermos and good gossip.',
+    baseAttendees: 16,
     potluckItems: [
       { id: 'pot-1', item: 'Ginger cardamom chai flask' },
       { id: 'pot-2', item: 'Two checkered picnic mats' },
-      { id: 'pot-3', item: 'Spare colored pencils & tape' },
+      { id: 'pot-3', item: 'Spare pastel markers & washi tape' },
     ],
     tint: 'sage',
     createdAt: '2026-12-01T09:00:00.000Z',
   },
   {
-    id: 'hangout-board-games',
-    title: 'Chaotic Board Games & Homemade Snacks Night',
-    dateSticker: 'WED · 17 DEC',
-    dateTime: 'Wednesday, Dec 17 · 6:30 PM – 9:45 PM',
-    host: 'Tara',
-    location: 'Indiranagar Sunroom Studio',
+    id: 'event-queer-flatmates-housing',
+    title: 'Queer Flatmates & Safe Housing: An Honest Chai Circle',
+    tone: 'hold-space',
+    dateSticker: 'TUE · 16 DEC',
+    dateTime: 'Tuesday, Dec 16 · 6:30 PM – 8:30 PM',
+    host: 'Kavya & Rohan',
+    location: 'Indiranagar Community Loft',
     format: 'Community Living Room',
+    nearestMetro: { line: 'purple', label: 'Indiranagar Metro · 6 min walk' },
     accessibilityNotes: [
-      'Ground-floor entry',
-      'Rules explained gently before round one',
-      'Take-a-breather balcony chair available',
+      'Lift access to 2nd floor',
+      'Confidential Chatham House guidelines',
+      'Sober-friendly · Hot tea provided',
     ],
-    vibes: ['Board Games & Crafts'],
+    vibes: ['Peer Support & Civic', 'Chai & Walks'],
     description:
-      'Friendly betrayal over Codenames, Wavelength, Wingspan, and suspiciously competitive UNO. Come solo or with a pal—we shuffle tables every hour so nobody is stuck on the sidelines.',
-    baseAttendees: 11,
+      'A practical, judgment-free roundtable on navigating broker bias, identifying genuinely queer-friendly neighborhoods, setting roommate boundaries, and swapping vetted flatmate leads across Bengaluru.',
+    baseAttendees: 13,
     potluckItems: [
-      { id: 'pot-4', item: 'Codenames + Dixit decks' },
-      { id: 'pot-5', item: 'Spiced roasted makhana' },
+      { id: 'pot-4', item: 'Printed tenant-rights checklist' },
+      { id: 'pot-5', item: 'Homemade lemon tea cake' },
     ],
-    tint: 'marigold',
-    createdAt: '2026-12-02T11:30:00.000Z',
+    tint: 'lavender',
+    createdAt: '2026-12-02T10:00:00.000Z',
   },
   {
-    id: 'hangout-silent-book-club',
-    title: 'Silent Queer Book Club + 20-Minute Yapping Session',
-    dateSticker: 'SAT · 20 DEC',
-    dateTime: 'Saturday, Dec 20 · 10:30 AM – 12:30 PM',
+    id: 'event-bi-the-book-reading',
+    title: 'Bi the Book: Silent Reading + 20-Minute Chaotic Book Swap',
+    tone: 'frolic',
+    dateSticker: 'THU · 18 DEC',
+    dateTime: 'Thursday, Dec 18 · 5:30 PM – 7:45 PM',
     host: 'Aanya',
-    location: 'Banyan Corner Cozy Café',
+    location: 'Church Street Indie Café',
     format: 'Cozy Café',
+    nearestMetro: { line: 'purple', label: 'MG Road Metro · 4 min walk' },
     accessibilityNotes: [
-      'Soft acoustic playlist only',
-      'Optional pronoun stickers at the table',
-      'Zero obligation to speak during yapping',
+      'Ground-floor seating with cushioned chairs',
+      'Optional pronoun badges on the table',
+      'Zero pressure to speak during swap',
     ],
     vibes: ['Books & Poetry', 'Low-Sensory / Quiet'],
     description:
-      'Read whatever is currently on your nightstand—comics, poetry, sci-fi, or a fanfic printout—for a peaceful 50 minutes beside friendly strangers, then swap book recs over filter coffee.',
-    baseAttendees: 9,
+      'Fifty minutes of peaceful parallel reading beside friendly strangers (comics, sci-fi, poetry, or printed fanfic all welcome), followed by passionate book swaps over strong filter kaapi.',
+    baseAttendees: 11,
     potluckItems: [
-      { id: 'pot-6', item: 'Mini zine bookmark stack' },
-      { id: 'pot-7', item: 'Two queer poetry paperbacks to lend' },
+      { id: 'pot-6', item: 'Two queer poetry paperbacks to swap' },
+      { id: 'pot-7', item: 'Hand-stamped zine bookmarks' },
     ],
-    tint: 'lavender',
-    createdAt: '2026-12-03T15:00:00.000Z',
+    tint: 'marigold',
+    createdAt: '2026-12-03T12:00:00.000Z',
   },
   {
-    id: 'hangout-stargazing-playlist',
-    title: 'Late-Evening Stargazing & Playlist Swap',
-    dateSticker: 'FRI · 26 DEC',
-    dateTime: 'Friday, Dec 26 · 7:30 PM – 10:00 PM',
-    host: 'Rohan & Sam',
-    location: 'Terrace Garden, Koramangala 4th Block',
-    format: 'Rooftop / Terrace',
+    id: 'event-unpacking-burnout',
+    title: 'Unpacking Burnout: A Slow Evening for Queer Creatives & Overthinkers',
+    tone: 'hold-space',
+    dateSticker: 'SAT · 20 DEC',
+    dateTime: 'Saturday, Dec 20 · 5:00 PM – 7:00 PM',
+    host: 'Samira & Jo',
+    location: 'Jayanagar Garden Studio',
+    format: 'Garden Studio',
+    nearestMetro: { line: 'green', label: 'Jayanagar Metro · 7 min walk' },
+    rainPlan: 'Covered veranda—bring a light sweater',
     accessibilityNotes: [
-      'Lift access up to 4th floor + 4 steps',
-      'Extra shawls & cushions provided',
-      'Sober-friendly evening',
+      'Step-free garden courtyard entry',
+      'Warm lamp lighting, no overhead glare',
+      'Listening-only participation always welcome',
     ],
-    vibes: ['Chai & Walks', 'Outdoors & Picnics'],
+    vibes: ['Low-Sensory / Quiet', 'Peer Support & Civic'],
     description:
-      'Bring two songs that feel like a warm summer evening and add them to our collaborative speaker queue while we spot Orion, sip hot cocoa, and trade stories about the best year we haven’t had yet.',
-    baseAttendees: 16,
+      'A facilitated, low-sensory peer circle with gentle journaling prompts, floor cushions, zero pressure to introduce yourself with a job title, and bottomless warm ginger-tulsi tea.',
+    baseAttendees: 9,
     potluckItems: [
-      { id: 'pot-8', item: 'Portable Bluetooth speaker' },
-      { id: 'pot-9', item: 'Cinnamon hot chocolate pot' },
+      { id: 'pot-8', item: 'Blank journaling cards & gel pens' },
+      { id: 'pot-9', item: 'Warm ginger-tulsi infusion pot' },
     ],
     tint: 'sky',
-    createdAt: '2026-12-04T18:00:00.000Z',
+    createdAt: '2026-12-04T14:00:00.000Z',
+  },
+  {
+    id: 'event-board-games-betrayal',
+    title: 'Board Games, Friendly Betrayal & Homemade Snacks',
+    tone: 'frolic',
+    dateSticker: 'SUN · 21 DEC',
+    dateTime: 'Sunday, Dec 21 · 4:30 PM – 8:00 PM',
+    host: 'Tara',
+    location: 'Koramangala Sunroom',
+    format: 'Community Living Room',
+    nearestMetro: { line: 'bus', label: 'Sony World / Quick auto from Indiranagar Metro' },
+    accessibilityNotes: [
+      'Ground-floor entry',
+      'Rules taught kindly before round one',
+      'Quiet balcony breather chair available',
+    ],
+    vibes: ['Board Games & Crafts'],
+    description:
+      'Codenames, Wavelength, Wingspan, and dangerously competitive UNO where alliances last approximately four minutes. Coming solo? We pair newcomers warmly right at arrival.',
+    baseAttendees: 14,
+    potluckItems: [
+      { id: 'pot-10', item: 'Codenames + UNO No Mercy decks' },
+      { id: 'pot-11', item: 'Peri-peri roasted makhana tin' },
+    ],
+    tint: 'coral',
+    createdAt: '2026-12-05T16:00:00.000Z',
+  },
+  {
+    id: 'event-know-your-rights-qa',
+    title: 'Know Your Rights & Chosen Family: A Grounded Legal & Civic Q&A',
+    tone: 'hold-space',
+    dateSticker: 'WED · 24 DEC',
+    dateTime: 'Wednesday, Dec 24 · 6:30 PM – 8:15 PM',
+    host: 'Nisha & Collective Organizers',
+    location: 'Online + Shantinagar Community Room',
+    format: 'Online + Community Room',
+    nearestMetro: { line: 'purple', label: 'MG Road Metro · 10 min auto' },
+    accessibilityNotes: [
+      'Live captions on Zoom stream',
+      'Anonymous question drop-box available',
+      'Wheelchair-accessible community room',
+    ],
+    vibes: ['Peer Support & Civic'],
+    description:
+      'A clear, accessible evening with local community organizers and legal volunteers covering workplace inclusion policies, tenant rights, medical proxy paperwork, and mutual care networks.',
+    baseAttendees: 22,
+    potluckItems: [
+      { id: 'pot-12', item: 'Resource zine PDF + printed copies' },
+      { id: 'pot-13', item: 'Spiced filter coffee thermos' },
+    ],
+    tint: 'lavender',
+    createdAt: '2026-12-06T18:00:00.000Z',
   },
 ];
 
 export const STARTER_ARTICLES: ZineArticle[] = [
   {
-    id: 'article-unstructured-joy',
-    title: 'In Defense of Unstructured Queer Joy',
-    subtitle: 'Why some of our truest community memories happen on crooked picnic blankets with zero agenda.',
+    id: 'blog-canceling-plans-cubbon',
+    title: 'In Defense of Canceling Plans (Except for Cubbon Park Picnics)',
+    subtitle:
+      'A love letter to queer introverts who treat RSVP buttons like extreme sports—and the one sunlit exception.',
     author: 'Nisha K.',
+    tone: 'light-punny',
     category: 'Queer Joy',
-    readTime: '4 min read',
+    readTime: '4 min read · half a filter kaapi',
     publishedDate: 'December 2026',
     pullQuote:
-      'Joy does not need a velvet rope, a dress code, or a curated hashtag to count as history.',
+      'There is no high on earth quite like both of you mutually agreeing to reschedule—except realizing a park picnic lets you wear stretchy pants and leave at 5:45 PM.',
     tint: 'coral',
     illustration: 'meadow-sun',
-    baseWarmHearts: 38,
-    baseNeededThis: 21,
-    bodyMarkdown: `For a long time, I thought queer community only existed in two modes: intense organizing meetings held under fluorescent tube lights, or loud midnight dance floors where you had to shout your pronouns over a bassline. Both of those spaces saved my life in different seasons. Yet somewhere in my mid-twenties, I began craving a third tempo—something bathed in four o’clock sunlight, where nobody had to prove how cool or how exhausted they were.
+    baseLoved: 42,
+    baseLocalOrResonant: 29,
+    baseNeededToday: 18,
+    bodyMarkdown: `Let us be honest with each other in broad daylight: half of queer adulthood is enthusiastically agreeing to Friday plans on Tuesday morning, then staring at your wardrobe on Friday at 7 PM wondering who that wildly extroverted stranger was who typed "count me in!!" with two exclamation marks.
 
-It started almost by accident. Four of us met under a rain tree with a dented steel flask of ginger chai, a half-finished crossword puzzle, and a single packet of salted biscuits. No one pitched a startup. Nobody drafted a manifesto. We spent forty-five minutes debating which neighborhood cat had the strongest bisexual aura, traded paperback recommendations, and watched an overly ambitious crow steal a samosa crust.
+For years I treated social flaking as a minor moral failing. Then I realized most of the plans I dreaded had the exact same anatomy: fluorescent lighting, ₹900 entry covers, music loud enough to rattle your molars, and the unspoken pressure to deliver a charming personality synopsis while balancing a flimsy glass. Of course my nervous system wanted to stay home with dal khichdi and a six-hour video essay.
 
-## The Gentle Power of Nowhere to Be
+## Why Park Picnics Cheat the Introvert Algorithm
 
-When your days are spent translating yourself for workplaces, landlords, or family group chats, unstructured leisure becomes a kind of medicine. There is a subtle nervous-system exhale that happens when you sit beside people who do not require a footnote before you laugh. You do not need to optimize a Sunday afternoon. You only need to arrive as you are—sleepy, overdressed, shy, or mid-haircut—and let the hours stretch.
+Somewhere along the way, a friend invited me to a Sunday afternoon gathering near the Cubbon Park bandstand. The rules were disarmingly humane: sit on a crooked bedsheet, doodle terribly if you want to, pet passing dogs, and disappear whenever the four o’clock clouds start looking dramatic.
 
-> Joy does not need a velvet rope, a dress code, or a curated hashtag to count as history.
+> There is no high on earth quite like both of you mutually agreeing to reschedule—except realizing a park picnic lets you wear stretchy pants and leave at 5:45 PM.
 
-## Making Room for Small Rituals
+Nobody demanded an elevator pitch. You could stare thoughtfully at a rain tree for ten solid minutes and people just assumed you were having a deep artistic moment. Even better, if the sky opened up at 4:15 PM—as Bengaluru skies love to do right when you put on good shoes—everyone simply scrambled under the nearest covered veranda and bonded instantly over shared damp umbrellas.
 
-Slow hangouts scale in surprisingly tender ways. A sketchbook picnic turns into a monthly sticker swap. A shared playlist turns into a carpool to the botanical garden. When we treat playfulness as a real community practice rather than an afterthought, people who never felt at home in nightlife finally find a front porch waiting for them.
+## A Gentle Code for Flaking With Grace
 
-- Invite one acquaintance you only ever talk to in replies.
-- Keep the gathering under three hours so introverts can leave happily without sneaking out.
-- Bring one extra snack or blanket—generosity is the easiest icebreaker on earth.
+If you need to cancel tonight, cancel honestly and early. Real friends do not want a version of you who is secretly calculating the earliest polite moment to book an auto home. Save your energy for rooms—and lawns—where showing up half-charged still feels like exhaling.
 
-Next Sunday, leave the itinerary at home. Pack a mat, a thermos, and your favorite weird hat. The sunlit meadow is already open.`,
+- Text "my battery hit 8%, rain check for filter kaapi next week?" instead of inventing a fictional dentist.
+- Pick daytime hangouts with soft exit ramps and zero velvet ropes.
+- Always bring one spare snack; generosity bypasses awkward small talk in under twelve seconds.
+
+Cancel the loud bar guilt-free. Keep the Sunday picnic blanket on the calendar.`,
   },
   {
-    id: 'article-introvert-hangouts',
-    title: 'A Field Guide to Hosting Hangouts Where Introverts Actually Feel Safe',
-    subtitle: 'Tiny logistical kindnesses that turn anxious arrivals into easy, lingering conversations.',
-    author: 'Samira & Jo',
-    category: 'Slow Living',
-    readTime: '5 min read',
-    publishedDate: 'November 2026',
+    id: 'blog-safe-space-real-cost',
+    title: "What 'Safe Space' Actually Costs to Build—And Why Aesthetic Isn't Enough",
+    subtitle:
+      'Fairy lights and inclusive captions are easy. Accessibility, class awareness, and repairing conflict are the real work.',
+    author: 'Samira Rao',
+    tone: 'real-talk',
+    category: 'Community Care',
+    readTime: '6 min read',
+    publishedDate: 'December 2026',
     pullQuote:
-      'Clarity is hospitality. Telling someone where the bathroom is and what the lighting feels like lowers the door threshold by half.',
-    tint: 'sage',
-    illustration: 'quiet-teacup',
-    baseWarmHearts: 44,
-    baseNeededThis: 33,
-    bodyMarkdown: `Every host knows the tiny flutter of hoping people feel welcome, yet most event invitations accidentally leave out the exact details anxious guests quietly scan for. Will I have to make small talk while holding a drink? Can I step outside if the room gets loud? Is it weird if I show up alone ten minutes late?
+      'Safety is not a pastel banner on an event poster. It is what happens the first time someone cannot afford the cover charge, cannot climb the stairs, or feels harmed in the room.',
+    tint: 'lavender',
+    illustration: 'candle-hearth',
+    baseLoved: 31,
+    baseLocalOrResonant: 47,
+    baseNeededToday: 36,
+    bodyMarkdown: `It has become remarkably easy to borrow the visual vocabulary of queer inclusion. A curated café with warm Edison bulbs, a rainbow sticker near the register, and an Instagram caption promising "all vibes welcome" can generate genuine excitement within hours. Yet anyone who has spent more than a season organizing queer gatherings knows how fragile that promise becomes the moment real friction arrives.
 
-Over the last two years of hosting park picnics, craft nights, and silent reading mornings, we learned that warm spaces rarely happen by chance. They are built out of small, transparent promises kept before anyone even puts on their shoes.
+Real community safety is slow, unglamorous infrastructure. It begins long before anyone arrives at the door, in quiet questions that rarely make it onto promotional graphics.
 
-## Write the Arrival Script Out Loud
+## Looking Honestly at Who Gets Priced or Designed Out
 
-The hardest ninety seconds of any gathering are walking up to a group of strangers. Solve that moment directly in your event note: describe the exact landmark ("look for the mustard-yellow tote bag near the stone bench"), name who will greet newcomers, and offer a low-stakes first task like pouring yourself a cup of tea or choosing a name sticker.
+In rapidly gentrifying cities, the easiest venues to book are often the hardest for many queer people to enter comfortably. A ₹600 minimum order feels casual to a salaried designer and completely prohibitive to a college student, a freelancer between invoices, or a trans worker navigating unstable employment. Similarly, a charming third-floor walk-up loft immediately excludes disabled community members before the evening even starts.
 
-> Clarity is hospitality. Telling someone where the bathroom is and what the lighting feels like lowers the door threshold by half.
+> Safety is not a pastel banner on an event poster. It is what happens the first time someone cannot afford the cover charge, cannot climb the stairs, or feels harmed in the room.
 
-## Give People Something to Do With Their Hands
+Naming these realities clearly is not cynicism; it is basic hospitality. Choosing public parks, sliding-scale rooms, ground-floor studios, and transit-accessible neighborhoods widens the door far more than any slogan ever could.
 
-Pure mingling puts all the pressure on eye contact and clever banter. Parallel play changes everything. Put out blank postcards and colored pencils, a jigsaw puzzle, origami paper, or a potluck snack table that needs arranging. Suddenly, two shy folks can trade a marker, compliment a doodle, and slip into a real conversation without ever enduring an awkward elevator pitch.
+## Accountability When Things Get Messy
 
-## Normalize the Soft Exit
+Every living community eventually encounters misunderstanding, boundary crossings, or hurt feelings. Spaces that rely purely on "good vibes only" tend to shatter at the first disagreement—either sweeping harm under the rug to preserve a pleasant mood, or erupting into public pile-ons that leave everyone exhausted and wary.
 
-- Build a dedicated quiet corner with cushions and zero obligation to socialize.
-- Post clear start and end times, and celebrate the Irish goodbye—leaving while your battery is still at thirty percent means you will actually want to come back next month.
-- Include honest accessibility notes every single time: steps, seating, noise level, and whether the gathering is sober-friendly.
+- Write clear, plain-language community agreements and designate who people can quietly speak to if they feel uncomfortable.
+- Normalize step-free access notes, budget transparency, and sober-friendly defaults on every invitation.
+- Treat conflict repair as ongoing maintenance rather than proof that a community has failed.
 
-When we host with tenderness for the quietest person in the room, everyone ends up breathing a little deeper.`,
+Warm aesthetics can invite people in. Only steady, accountable care gives them a reason to trust the room.`,
   },
   {
-    id: 'article-playfulness-radical',
-    title: 'Why Playfulness Is a Quietly Radical Act',
-    subtitle: 'Sticker swaps, chaotic trivia, and reclaiming our right to be delightfully silly together.',
+    id: 'blog-yearning-filter-kaapi',
+    title: "A Totally Scientific Ranking of Bengaluru's Best Places to Yearn Over Filter Kaapi",
+    subtitle:
+      'Field notes on rain-streaked café windows, secondhand bookshops, and pink Tabebuia afternoons.',
     author: 'Kavi V.',
-    category: 'Creative Mischief',
-    readTime: '4 min read',
+    tone: 'light-punny',
+    category: 'City Guides',
+    readTime: '4 min read · half a filter kaapi',
     publishedDate: 'November 2026',
     pullQuote:
-      'Silliness is not the opposite of seriousness—it is proof that we still own our imagination.',
+      'Nothing says romantic lead in an indie coming-of-age film quite like holding a steel davara tumbler while a sudden 4:10 PM drizzle ruins your hair.',
     tint: 'marigold',
+    illustration: 'rainy-window',
+    baseLoved: 54,
+    baseLocalOrResonant: 49,
+    baseNeededToday: 22,
+    bodyMarkdown: `Yearning is not merely an emotion; in queer circles, it is a respected recreational sport. And while you can certainly gaze wistfully into the middle distance anywhere on earth, Bengaluru offers unusually elite terrain—provided you pair your longing with sufficiently strong decoction and an unreliable afternoon sky.
+
+After months of rigorous, deeply unserious fieldwork (mostly avoiding spreadsheets), here is our completely peer-reviewed guide to the finest spots in town to sigh dramatically over a hot tumbler.
+
+## 1. The Window Counter Behind a Secondhand Bookshop on Church Street
+
+Bonus points if you are holding a slim poetry collection you definitely intend to finish this month. The lighting hits just right around 4 PM, the foot traffic provides excellent people-watching, and the aroma of roasted chicory makes even checking your email feel vaguely literary.
+
+> Nothing says romantic lead in an indie coming-of-age film quite like holding a steel davara tumbler while a sudden 4:10 PM drizzle ruins your hair.
+
+## 2. Under a Blooming Pink Tabebuia Tree in March (With a Takeaway Cup)
+
+For three glorious weeks every spring, whole avenues turn into a Studio Ghibli storyboard. Grab a friend—or go solo with wired earphones—and let pink petals drift onto your shoulder while pretending you are waiting for a mysterious letter that will change your entire trajectory.
+
+## 3. A Quiet Jayanagar Corner Darshini at 7:45 AM
+
+Early-morning yearning hits differently. There is zero pretense here: just crisp masala dosa, stainless-steel tumblers clinking in rhythm, and aunties and uncles debating local politics beside sleepy queer creatives sketching in pocket notebooks.
+
+- Pair your tumbler with a shared plate of hot kesari bath if you are yearning with company.
+- Keep a foldable umbrella in your tote; optimism about Bengaluru clouds is charming but historically unwise.
+- Remember that texting your crush "want to split a coffee?" beats staring out the window for a fourth consecutive week.
+
+Take your tumbler, claim the corner stool, and yearn responsibly.`,
+  },
+  {
+    id: 'blog-renting-while-queer',
+    title: 'Renting While Queer: Quiet Math, Closed Doors, and the Relief of Chosen Family',
+    subtitle:
+      'Navigating coded broker questions, sudden lease refusals, and the informal networks that help us find a real home.',
+    author: 'Rohan & Meera',
+    tone: 'real-talk',
+    category: 'Housing & Rights',
+    readTime: '6 min read',
+    publishedDate: 'November 2026',
+    pullQuote:
+      'Finding a roof should be a logistical chore, not an audition where you edit your pronouns, your partner, and your bookshelves before the broker arrives.',
+    tint: 'sky',
+    illustration: 'quiet-teacup',
+    baseLoved: 39,
+    baseLocalOrResonant: 52,
+    baseNeededToday: 44,
+    bodyMarkdown: `House hunting in any major Indian metro tests everyone’s patience, from sky-high security deposits to mysteriously vanishing callbacks. For queer and trans renters, however, every apartment tour carries a second, quieter layer of calculation that rarely shows up on property portals.
+
+You learn to read micro-expressions in doorways. You notice how quickly a landlord’s posture shifts when two people of the same gender ask for a one-bedroom flat, or when your legal ID does not match the name and presentation you live in every day. Sometimes the refusal is blunt; more often it arrives dressed in polite euphemisms about "family buildings" or "association rules."
+
+## The Exhaustion of Pre-Emptive Editing
+
+Even when a lease goes through, carrying that vigilance indoors takes a subtle toll. Many queer renters spend months keeping curtains drawn, lowering their voices in hallways, or rehearsing quick explanations for visiting friends so neighbors do not start asking intrusive questions. A home is supposed to be the one place where your shoulders drop; living on guard inside your own walls quietly drains your capacity for everything else.
+
+> Finding a roof should be a logistical chore, not an audition where you edit your pronouns, your partner, and your bookshelves before the broker arrives.
+
+## How Community Word-of-Mouth Becomes Shelter
+
+What has kept so many of us housed is rarely a slick corporate app—it is each other. Quiet spreadsheets passed between trusted friends, group chats where someone flags a genuinely chill owner in Indiranagar or Cooke Town before a room hits the open market, and older queer folks sharing leases so younger community members do not have to face predatory brokers alone.
+
+- Document every rent payment, deposit receipt, and written agreement clearly before handing over keys.
+- Ask trusted local circles for broker-free leads before signing into an isolating building.
+- When you move out of a safe, respectful flat, pass the landlord’s contact directly to another queer renter.
+
+Every honest conversation about housing—and every warm handoff of a safe key—turns survival into collective shelter.`,
+  },
+  {
+    id: 'blog-uno-attachment-style',
+    title: "Queer Board Game Night: How UNO Exposes Everyone's True Attachment Style",
+    subtitle:
+      'Forget birth charts and personality quizzes—watch who hoards a Draw Four for twenty minutes with a serene smile.',
+    author: 'Tara M.',
+    tone: 'light-punny',
+    category: 'Creative Mischief',
+    readTime: '4 min read · half a filter kaapi',
+    publishedDate: 'November 2026',
+    pullQuote:
+      'Nothing tests the strength of chosen family quite like your gentlest friend softly sliding a +4 across the rug and whispering, "Nothing personal, bestie."',
+    tint: 'lavender',
     illustration: 'paper-kites',
-    baseWarmHearts: 29,
-    baseNeededThis: 19,
-    bodyMarkdown: `Somewhere between high school and filing our first tax return, many of us absorb the rumor that adulthood means retiring our weird little hobbies unless we can monetize them. For queer folks, the pressure can feel doubly sharp: we are often asked to be endlessly articulate, endlessly resilient, and perpetually composed just to earn basic dignity.
+    baseLoved: 46,
+    baseLocalOrResonant: 34,
+    baseNeededToday: 19,
+    bodyMarkdown: `People spend hundreds of rupees on astrology apps trying to figure out whether they are compatible with a new friend or date. Save your money. Invite them to a living-room floor, hand them seven UNO cards, put a bowl of spiced makhana in the middle, and wait twelve minutes. The truth will reveal itself in crisp primary colors.
 
-Yet look at any corner where queer people gather on their own terms and you will find mischief blooming through the cracks. Hand-lettered zines stapled crookedly at midnight. Elaborate PowerPoint nights ranking fictional frogs. Thrift-store outfit challenges where a neon scarf becomes high couture for forty-five glorious minutes.
+Every queer game night eventually sorts the room into four unmistakable archetypes—none of whom have ever read the official rulebook, and all of whom will defend their house rules like constitutional scholars.
 
-## Rehearsing a Lighter World
+## The Four Archetypes Around the Living-Room Rug
 
-Play is not escapism; it is rehearsal. When you let yourself be gloriously mediocre at badminton, or laugh until your ribs ache over a board game bluff, you practice taking up space without shrinking yourself. You remember that your body is not just a site of debate or productivity—it is an instrument for delight, curiosity, and connection.
+First, there is **The Diplomatic Peacemaker**, who genuinely apologizes every time they play a Skip card and immediately offers you a brownie to soften the emotional blow. Beside them sits **The Chaotic Strategist**, who has been quietly collecting Reverse cards since round two purely for theatrical timing.
 
-> Silliness is not the opposite of seriousness—it is proof that we still own our imagination.
+> Nothing tests the strength of chosen family quite like your gentlest friend softly sliding a +4 across the rug and whispering, "Nothing personal, bestie."
 
-## Low-Budget Mischief Starter Pack
+Across the snacks, you will find **The Cooperative Codenames Poet**, trying to connect "lavender," "umbrella," and "opera" with a single wildly niche pop-culture clue—and somehow their partner guesses all three on the first try. Finally, there is **The Snack Guardian**, who forgot whose turn it is four rounds ago because they are busy refilling everyone’s chai cups.
 
-You do not need a grand budget to invite creative play back into your week. Some of our favorite frolics cost less than a single bus ticket:
+## Why Silly Games Build Real Belonging
 
-- Host a ten-minute bad-poetry slam where every line must include the name of a kitchen appliance.
-- Trade disposable-camera style photo prompts on a neighborhood walk—hunt for the roundest cloud, the oldest painted shop sign, and the sleepiest street dog.
-- Make tiny compliment zines out of a single folded sheet of printer paper and leave them for friends at the next hangout.
+Underneath all the mock outrage and dramatic gasps, tabletop games do something quietly magical for shy newcomers: they give your hands a job and the room a shared rhythm. You do not need to invent clever small talk when you can bond immediately over teaming up against whoever is down to one card.
 
-Keep your serious convictions close, yes—and right next to them, keep a pocket full of stickers and a willingness to look delightfully ridiculous.`,
+- Teach the rules out loud with zero smugness—nobody remembers how Wavelength scoring works anyway.
+- Rotate tables halfway through the evening so solo folks meet more than three people.
+- Always award an unofficial trophy to whoever brought homemade snacks.
+
+Shuffle the deck, declare your house rules early, and may the kindest betrayal win.`,
+  },
+  {
+    id: 'blog-holding-joy-and-grief',
+    title: 'Holding Joy and Grief in the Same Week',
+    subtitle:
+      'Why celebrating queer delight is never escapism—it is how we stay whole enough to show up for what matters.',
+    author: 'Devika S.',
+    tone: 'real-talk',
+    category: 'Community Care',
+    readTime: '5 min read',
+    publishedDate: 'October 2026',
+    pullQuote:
+      'Laughing on a Sunday lawn does not mean we forgot what hurts. It means we refuse to let grief own every room in our house.',
+    tint: 'sage',
+    illustration: 'notebook-botanical',
+    baseLoved: 48,
+    baseLocalOrResonant: 41,
+    baseNeededToday: 53,
+    bodyMarkdown: `There are weeks when the distance between headlines and ordinary life feels impossible to cross. You read painful news before breakfast, sit through a tense family phone call at lunch, and then look at a calendar invite for a friend’s potluck or sketchbook evening and wonder whether it feels strangely inappropriate to go laugh in a park while so much remains heavy.
+
+That guilt is familiar to almost every queer person I know. When you care deeply about justice, dignity, and the wellbeing of your community, softness can sometimes masquerade as avoidance. We start believing that seriousness requires constant exhaustion—that unless we are visibly braced for impact, we are not paying close enough attention.
+
+## Joy as Fuel, Not Detour
+
+Yet listen to elders who have sustained organizing, caregiving, and survival across decades, and they almost always tell a different story. Nobody endures for the long haul on adrenaline and anger alone. The dinners cooked together after hard meetings, the shared playlists during lonely months, the silly inside jokes that crack open a tense room—those moments are not distractions from the real work. They are the very thing that keeps people alive and connected enough to keep showing up.
+
+> Laughing on a Sunday lawn does not mean we forgot what hurts. It means we refuse to let grief own every room in our house.
+
+## Making Space for Both Truths at Once
+
+Healthy queer communities do not force a false choice between playfulness and honesty. We need spaces where we can organize, ask hard legal questions, mourn what we have lost, and check on each other’s burnout without putting on a brave face. And right beside them, we need spaces where we can trade bad drawings, eat warm cake, and remember the sheer beauty of being ourselves together.
+
+- Let yourself feel both gratitude and sorrow without demanding that one cancel out the other.
+- Check in on the friend who usually organizes everything—caretakers need soft landings too.
+- Remember that resting and playing are part of how communities last across seasons, not just weekends.
+
+We hold space for the heavy things precisely so more of us get to step back out into the sun.`,
   },
 ];
 
 export const STARTER_JOY_NOTES: JoyNote[] = [
   {
     id: 'note-1',
-    text: 'Wore my thrifted floral linen shirt to the neighborhood bakery and the auntie at the counter told me I looked like a sunny Sunday morning. Floating all week.',
+    text: 'Wore my thrifted floral linen shirt to the Indiranagar bakery and the auntie at the counter told me I looked like a sunny Sunday morning. Floating all week.',
     mood: 'Euphoria Moments',
     tint: 'marigold',
     author: 'Sunny in Indiranagar',
@@ -408,7 +599,7 @@ export const STARTER_JOY_NOTES: JoyNote[] = [
   },
   {
     id: 'note-3',
-    text: 'To the person in the sage overalls reading Ocean Vuong near the park fountain on Saturday—your mushroom tote bag was iconic and I hope your iced coffee was immaculate.',
+    text: 'To the person in the sage overalls reading Ocean Vuong near the Cubbon Park fountain on Saturday—your mushroom tote bag was iconic and I hope your iced coffee was immaculate.',
     mood: 'Missed Connections',
     tint: 'coral',
     author: 'Shy Sketcher',
@@ -418,7 +609,7 @@ export const STARTER_JOY_NOTES: JoyNote[] = [
   },
   {
     id: 'note-4',
-    text: 'Grateful for my chosen family who turned a power cut into a two-hour candlelit karaoke session with a steel spoon as our microphone.',
+    text: 'Grateful for my chosen family who turned a BESCOM power cut into a two-hour candlelit karaoke session with a steel spoon as our microphone.',
     mood: 'Gratitude',
     tint: 'lavender',
     author: 'R.',
@@ -428,7 +619,7 @@ export const STARTER_JOY_NOTES: JoyNote[] = [
   },
   {
     id: 'note-5',
-    text: 'Got my first short haircut at a friendly neighborhood salon today. Kept catching my reflection in shop windows on the walk home and grinning like an idiot.',
+    text: 'Got my first short haircut at a friendly neighborhood salon in Jayanagar today. Kept catching my reflection in shop windows on the walk home and grinning like an idiot.',
     mood: 'Euphoria Moments',
     tint: 'sky',
     author: 'Noor',
@@ -438,7 +629,7 @@ export const STARTER_JOY_NOTES: JoyNote[] = [
   },
   {
     id: 'note-6',
-    text: 'Sent the scary text asking an old friend to get filter coffee after six months of hiding in my shell. They replied in thirty seconds with three exclamation marks.',
+    text: 'Sent the scary text asking an old friend to split filter kaapi after six months of hiding in my shell. They replied in thirty seconds with three exclamation marks.',
     mood: 'Small Wins',
     tint: 'marigold',
     author: 'Gentle Rebel',
@@ -464,7 +655,7 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
     id: 'frolic-2',
     title: 'Golden Hour Tree-Naming Walk',
     prompt:
-      'Take a slow 30-minute walk around your neighborhood without checking your phone, photographing five interesting shadows and inventing dramatic soap-opera names for the oldest trees.',
+      'Take a slow 30-minute walk around your neighborhood without checking your phone, photographing five interesting shadows and inventing dramatic soap-opera names for the oldest rain trees.',
     vibe: 'Solo Reset',
     energy: 'Breezy',
     budget: 'Free',
@@ -475,7 +666,7 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
     id: 'frolic-3',
     title: 'Two-Person Postcard Museum Date',
     prompt:
-      'Visit a free local gallery or botanical garden, pick one artwork or plant that reminds you of your date, and write them a tiny postcard explaining why over shared samosas.',
+      'Visit a free local gallery or Lalbagh glasshouse, pick one artwork or plant that reminds you of your date, and write them a tiny postcard explaining why over shared samosas.',
     vibe: 'Two-Person Date',
     energy: 'Breezy',
     budget: 'Under ₹500',
@@ -486,7 +677,7 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
     id: 'frolic-4',
     title: 'Blanket Fort & Studio Ghibli Soup Night',
     prompt:
-      'Drape bedsheets over two chairs, put on the coziest animated film you know by heart, and make a ridiculously loaded pot of ginger-garlic noodle soup while the rain taps the glass.',
+      'Drape bedsheets over two chairs, put on the coziest animated film you know by heart, and make a ridiculously loaded pot of ginger-garlic noodle soup while the 4 PM rain taps the glass.',
     vibe: 'Rainy Day Indoors',
     energy: 'Potato',
     budget: 'Under ₹500',
@@ -519,7 +710,7 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
     id: 'frolic-7',
     title: 'Solo Café Main-Character Hour',
     prompt:
-      'Order your fanciest pastry or iced drink, sit by the sunniest window with a real paper book, and pretend you are a beloved eccentric character in an indie film.',
+      'Order your fanciest pastry or iced filter kaapi, sit by the sunniest window with a real paper book, and pretend you are a beloved eccentric character in an indie film.',
     vibe: 'Solo Reset',
     energy: 'Potato',
     budget: 'Treat Yourself',
@@ -550,7 +741,7 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
   },
   {
     id: 'frolic-10',
-    title: 'Zero-Rupee Public Library Time Capsule',
+    title: 'Zero-Rupee Book Lane Time Capsule',
     prompt:
       'Wander into a public library or secondhand book lane, open a random book from the year you were born to page 42, and read the first sentence as your silly fortune for the month.',
     vibe: 'Zero-Rupee Adventure',
@@ -605,9 +796,9 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
   },
   {
     id: 'frolic-15',
-    title: 'Sunrise Filter Coffee & Bakery Crawl',
+    title: 'Sunrise Filter Kaapi & Bakery Crawl',
     prompt:
-      'Meet early before the city wakes up, split one bun maska and one warm sweet puff at two classic neighborhood bakeries, and rate every cup of coffee out of ten daisies.',
+      'Meet early before the traffic wakes up, split one bun maska and one warm sweet puff at two classic neighborhood bakeries, and rate every tumbler out of ten daisies.',
     vibe: 'Two-Person Date',
     energy: 'Breezy',
     budget: 'Under ₹500',
@@ -651,7 +842,7 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
     id: 'frolic-19',
     title: 'Bookshop Blind-Date Exchange',
     prompt:
-      'Give each other a ₹400 budget in an indie bookshop to pick a surprise book for the other person, wrap it in newspaper with three cheeky clues, and swap over gelato.',
+      'Give each other a ₹400 budget on Church Street to pick a surprise book for the other person, wrap it in newspaper with three cheeky clues, and swap over gelato.',
     vibe: 'Two-Person Date',
     energy: 'Chaotic Good',
     budget: 'Treat Yourself',
@@ -673,7 +864,7 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
     id: 'frolic-21',
     title: 'Neighborhood Dog & Cat Census',
     prompt:
-      'Stroll three unfamiliar lanes with a pocket notebook and log every sleepy dog, dramatic cat, and potted hibiscus you spot, awarding imaginary medals.',
+      'Stroll three tree-lined lanes with a pocket notebook and log every sleepy dog, dramatic cat, and potted hibiscus you spot, awarding imaginary medals.',
     vibe: 'Zero-Rupee Adventure',
     energy: 'Breezy',
     budget: 'Free',
@@ -684,7 +875,7 @@ export const FROLIC_IDEAS: FrolicIdea[] = [
     id: 'frolic-22',
     title: 'Grand Treat-Yourself Picnic Feast',
     prompt:
-      'Pool together for artisan sourdough, fancy dips, strawberries, sparkling lemonade, and a giant bunch of sunflowers—turn an ordinary park Tuesday into a painting.',
+      'Pool together for artisan sourdough, fancy dips, strawberries, sparkling lemonade, and a giant bunch of sunflowers—turn an ordinary park afternoon into a painting.',
     vibe: 'Group Picnic',
     energy: 'Breezy',
     budget: 'Treat Yourself',
@@ -778,8 +969,8 @@ export const GACHAPON_AFFIRMATIONS: Affirmation[] = [
   },
   {
     id: 'aff-11',
-    text: 'May your chai always stay warm until the last sip and your playlists always hit the right mood.',
-    stickerTag: 'TINY BLESSING',
+    text: 'May your filter kaapi stay warm until the last sip and your auto driver always agree to go by meter.',
+    stickerTag: 'BLR BLESSING',
     tint: 'marigold',
   },
   {

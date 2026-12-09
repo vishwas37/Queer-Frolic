@@ -13,8 +13,8 @@ interface NavbarProps {
 
 const NAV_ITEMS: { id: TabId; label: string }[] = [
   { id: 'home', label: 'Home' },
-  { id: 'hangouts', label: 'Hangouts' },
-  { id: 'zine', label: 'Zine' },
+  { id: 'events', label: 'Events' },
+  { id: 'blog', label: 'Blog' },
   { id: 'joy-wall', label: 'Joy Wall' },
   { id: 'playground', label: 'Playground' },
 ];
@@ -58,31 +58,31 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      {/* Top pastel flag mood progress ribbon */}
-      <div className="h-1.5 w-full flag-ribbon-gradient" aria-hidden="true" />
+      {/* Lush 6px top prism rainbow accent bar */}
+      <div className="h-[6px] w-full flag-ribbon-gradient" aria-hidden="true" />
 
       <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-2.5 pb-1.5">
         <div
           className="flex items-center justify-between gap-3 sm:gap-6 px-3.5 sm:px-5 py-2 rounded-full border-[1.5px] border-[#1E2620]/10 shadow-[0_8px_24px_-12px_rgba(30,38,32,0.12)]"
           style={{
-            backgroundColor: 'rgba(255, 253, 249, 0.86)',
+            backgroundColor: 'rgba(255, 253, 249, 0.88)',
             backdropFilter: 'blur(12px)',
             WebkitBackdropFilter: 'blur(12px)',
           }}
         >
-          {/* Left: Brand Wordmark */}
+          {/* Left: Rainbow-Arc Brand Wordmark */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 rounded-full pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E2620]"
           >
-            <DaisyPrismLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
+            <DaisyPrismLogo className="w-8 h-8 shrink-0" />
             <span className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[#1E2620]">
               Queer Frolic
             </span>
           </button>
 
-          {/* Center: Desktop Nav Links */}
+          {/* Center: Clean Nav Tabs */}
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id;
@@ -116,10 +116,10 @@ export function Navbar({
                 className="spring-btn flex items-center gap-2 px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-[#1E2620] bg-[#FCF9F3] border-[1.5px] border-[#1E2620]/12 hover:border-[#1E2620]/25 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E2620]"
               >
                 <span className="flex items-center -space-x-1" aria-hidden="true">
-                  {activePalette.colors.slice(0, 3).map((color) => (
+                  {activePalette.colors.slice(0, 4).map((color) => (
                     <span
                       key={color.hex}
-                      className="w-3.5 h-3.5 rounded-full border border-[#1E2620]/15"
+                      className="w-3 h-3 rounded-full border border-[#1E2620]/15"
                       style={{ backgroundColor: color.hex }}
                     />
                   ))}
@@ -135,7 +135,7 @@ export function Navbar({
                   className="absolute right-0 mt-2.5 w-64 rounded-[24px] bg-[#FFFFFF] border-[1.5px] border-[#1E2620]/12 shadow-[0_18px_40px_-14px_rgba(30,38,32,0.18)] p-2 z-50"
                 >
                   <p className="px-3 pt-1.5 pb-2 font-mono-stamp text-[11px] uppercase tracking-wider text-[#5A665D]">
-                    Tint the meadow
+                    Choose your prism
                   </p>
                   <div className="space-y-1">
                     {FLAG_PALETTES.map((palette) => {
@@ -157,7 +157,7 @@ export function Navbar({
                           }`}
                         >
                           <span className="truncate">{palette.name}</span>
-                          <span className="flex h-3.5 w-14 rounded-full overflow-hidden border border-[#1E2620]/12 shrink-0">
+                          <span className="flex h-3.5 w-16 rounded-full overflow-hidden border border-[#1E2620]/12 shrink-0">
                             {palette.colors.map((c) => (
                               <span
                                 key={`${palette.id}-${c.name}`}

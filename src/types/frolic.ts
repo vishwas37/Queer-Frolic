@@ -1,4 +1,4 @@
-export type TabId = 'home' | 'hangouts' | 'zine' | 'joy-wall' | 'playground' | 'studio';
+export type TabId = 'home' | 'events' | 'blog' | 'joy-wall' | 'playground' | 'studio';
 
 export type FlagThemeId =
   | 'sunlit-pride'
@@ -13,7 +13,7 @@ export interface FlagPalette {
   name: string;
   shortName: string;
   colors: { name: string; hex: string }[];
-  ribbonStops: [string, string, string, string, string];
+  ribbonStops: [string, string, string, string, string, string];
   washColors: [string, string, string];
   accentBg: string;
   accentInk: string;
@@ -22,19 +22,30 @@ export interface FlagPalette {
 
 export type PastelTint = 'sage' | 'marigold' | 'coral' | 'sky' | 'lavender';
 
+export type EventTone = 'frolic' | 'hold-space';
+
+export type MetroLine = 'purple' | 'green' | 'bus';
+
+export interface NearestMetroInfo {
+  line: MetroLine;
+  label: string;
+}
+
 export type HangoutVibe =
   | 'Outdoors & Picnics'
   | 'Board Games & Crafts'
   | 'Books & Poetry'
   | 'Chai & Walks'
+  | 'Peer Support & Civic'
   | 'Low-Sensory / Quiet';
 
 export type HangoutFormat =
   | 'In-Person Park'
   | 'Cozy Café'
+  | 'Online + Community Room'
   | 'Online Discord/Watchparty'
-  | 'Rooftop / Terrace'
-  | 'Community Living Room';
+  | 'Community Living Room'
+  | 'Garden Studio';
 
 export interface PotluckEntry {
   id: string;
@@ -45,11 +56,14 @@ export interface PotluckEntry {
 export interface Hangout {
   id: string;
   title: string;
+  tone: EventTone;
   dateSticker: string;
   dateTime: string;
   host: string;
   location: string;
   format: HangoutFormat;
+  nearestMetro?: NearestMetroInfo;
+  rainPlan?: string;
   accessibilityNotes: string[];
   vibes: HangoutVibe[];
   description: string;
@@ -60,15 +74,29 @@ export interface Hangout {
   createdAt: string;
 }
 
-export type ZineCategory = 'Queer Joy' | 'Slow Living' | 'Field Guides' | 'Creative Mischief';
+export type BlogTone = 'light-punny' | 'real-talk';
 
-export type ArticleIllustrationKey = 'meadow-sun' | 'quiet-teacup' | 'paper-kites' | 'notebook-botanical';
+export type ZineCategory =
+  | 'Queer Joy'
+  | 'Community Care'
+  | 'City Guides'
+  | 'Housing & Rights'
+  | 'Creative Mischief';
+
+export type ArticleIllustrationKey =
+  | 'meadow-sun'
+  | 'quiet-teacup'
+  | 'paper-kites'
+  | 'notebook-botanical'
+  | 'rainy-window'
+  | 'candle-hearth';
 
 export interface ZineArticle {
   id: string;
   title: string;
   subtitle: string;
   author: string;
+  tone: BlogTone;
   category: ZineCategory;
   readTime: string;
   publishedDate: string;
@@ -76,8 +104,9 @@ export interface ZineArticle {
   bodyMarkdown: string;
   tint: PastelTint;
   illustration: ArticleIllustrationKey;
-  baseWarmHearts: number;
-  baseNeededThis: number;
+  baseLoved: number;
+  baseLocalOrResonant: number;
+  baseNeededToday: number;
   isCustom?: boolean;
 }
 
@@ -125,7 +154,8 @@ export interface Affirmation {
 }
 
 export interface ArticleReactionsState {
-  warmed: boolean;
+  loved: boolean;
+  localOrResonant: boolean;
   needed: boolean;
   saved: boolean;
 }

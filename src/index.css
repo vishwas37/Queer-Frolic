@@ -23,16 +23,17 @@
 }
 
 :root {
-  --flag-1: #F29CA3;
-  --flag-2: #F7D486;
-  --flag-3: #9FD3B4;
-  --flag-4: #9EC5EB;
-  --flag-5: #C5B0E6;
+  --flag-1: #F07C8E;
+  --flag-2: #F6B26B;
+  --flag-3: #F5D76E;
+  --flag-4: #7EC89B;
+  --flag-5: #7EB5E8;
+  --flag-6: #B595E0;
   --flag-accent: #254D32;
   --flag-accent-soft: #E7F2EA;
-  --flag-wash-1: rgba(242, 156, 163, 0.22);
-  --flag-wash-2: rgba(247, 212, 134, 0.24);
-  --flag-wash-3: rgba(159, 211, 180, 0.22);
+  --flag-wash-1: rgba(240, 124, 142, 0.2);
+  --flag-wash-2: rgba(245, 215, 110, 0.24);
+  --flag-wash-3: rgba(126, 200, 155, 0.2);
   --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -74,6 +75,28 @@ body {
   border-color: rgba(30, 38, 32, 0.16);
 }
 
+.rainbow-card-hover {
+  transition: transform 220ms var(--spring-ease), box-shadow 220ms ease, border-color 180ms ease;
+}
+
+.rainbow-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(181, 149, 224, 0.45);
+  box-shadow:
+    0 14px 30px -12px rgba(30, 38, 32, 0.13),
+    0 0 0 3px rgba(246, 178, 107, 0.16);
+}
+
+.grounded-card-hover {
+  transition: transform 220ms var(--spring-ease), box-shadow 220ms ease, border-color 180ms ease;
+}
+
+.grounded-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(75, 48, 115, 0.28);
+  box-shadow: 0 12px 26px -12px rgba(45, 62, 117, 0.15);
+}
+
 .spring-btn {
   transition: transform 200ms var(--spring-ease), background-color 160ms ease, box-shadow 180ms ease, border-color 160ms ease;
 }
@@ -96,18 +119,55 @@ body {
   background: linear-gradient(
     90deg,
     var(--flag-1) 0%,
-    var(--flag-2) 25%,
-    var(--flag-3) 50%,
-    var(--flag-4) 75%,
-    var(--flag-5) 100%
+    var(--flag-2) 20%,
+    var(--flag-3) 40%,
+    var(--flag-4) 60%,
+    var(--flag-5) 80%,
+    var(--flag-6) 100%
   );
+}
+
+.rainbow-top-stripe {
+  background: linear-gradient(
+    90deg,
+    var(--flag-1) 0%,
+    var(--flag-2) 20%,
+    var(--flag-3) 40%,
+    var(--flag-4) 60%,
+    var(--flag-5) 80%,
+    var(--flag-6) 100%
+  );
+}
+
+.rainbow-pill-bg {
+  background: linear-gradient(
+    100deg,
+    rgba(240, 124, 142, 0.18) 0%,
+    rgba(245, 215, 110, 0.24) 35%,
+    rgba(126, 200, 155, 0.2) 68%,
+    rgba(181, 149, 224, 0.22) 100%
+  );
+}
+
+.hero-rainbow-text {
+  background: linear-gradient(
+    95deg,
+    #B0415B 0%,
+    #9C5E1A 32%,
+    #256343 62%,
+    #364B91 82%,
+    #5C3A8C 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-sunlit-wash {
   background:
-    radial-gradient(circle at 14% 20%, var(--flag-wash-1) 0%, transparent 48%),
-    radial-gradient(circle at 84% 24%, var(--flag-wash-2) 0%, transparent 46%),
-    radial-gradient(circle at 55% 88%, var(--flag-wash-3) 0%, transparent 50%),
+    radial-gradient(circle at 12% 18%, var(--flag-wash-1) 0%, transparent 46%),
+    radial-gradient(circle at 86% 22%, var(--flag-wash-2) 0%, transparent 46%),
+    radial-gradient(circle at 52% 90%, var(--flag-wash-3) 0%, transparent 50%),
     #FCF9F3;
 }
 
@@ -163,6 +223,8 @@ body {
     scroll-behavior: auto;
   }
   .zine-card-interactive,
+  .rainbow-card-hover,
+  .grounded-card-hover,
   .spring-btn,
   .animate-card-deal,
   .animate-gacha-wobble {

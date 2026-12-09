@@ -1,7 +1,7 @@
 import type { AppState } from '../types/frolic';
 import { createInitialAppState, parseAndValidateBackup } from './frolicLogic';
 
-export const STORAGE_KEY = 'queer_frolic_state_v1';
+export const STORAGE_KEY = 'queer_frolic_state_v2';
 
 export function loadAppState(): AppState {
   if (typeof window === 'undefined') return createInitialAppState();
